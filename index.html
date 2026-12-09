@@ -1,0 +1,5121 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<title>WOLF Tasks</title>
+
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#0b1120;
+  --panel:#111c30;
+  --surface:#1b2a41;
+  --border:#263449;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --accent:#00c8ef;
+  --accent-text:#07111f;
+  --danger:#fb7185;
+  --warning:#fbbf24;
+}
+
+html[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f1f5f9;
+  --panel:#ffffff;
+  --surface:#e8eef5;
+  --border:#cbd5e1;
+  --text:#0f172a;
+  --muted:#475569;
+  --danger:#be123c;
+  --warning:#92400e;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+[hidden] {display:none!important}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:230px;
+  flex-shrink:0;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  padding:25px 18px;
+}
+
+.logo {
+  color:var(--accent);
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:35px;
+}
+
+.sidebar p {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+.sidebar a {
+  display:block;
+  color:var(--text);
+  background:var(--surface);
+  text-decoration:none;
+  padding:13px;
+  border-radius:9px;
+  margin-bottom:9px;
+  font-size:14px;
+}
+
+.sidebar a:hover {
+  outline:1px solid var(--accent);
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  max-width:1250px;
+  padding:28px;
+}
+
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.header h1 {font-size:30px}
+.header span {color:var(--accent)}
+
+.description,.muted {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.description {margin:10px 0 16px}
+
+.panel,.stat-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+}
+
+.panel {margin-bottom:22px}
+.panel h2 {margin-bottom:18px}
+.panel h3 {margin-bottom:12px}
+
+.stats,.grid2,.grid3,.grid4 {
+  display:grid;
+  gap:12px;
+}
+
+.stats,.grid3 {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.stats {margin-bottom:22px}
+
+.grid2 {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid4 {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.stat-card p,.inner-card p {
+  color:var(--muted);
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.stat-card h2,.inner-card strong {
+  display:block;
+  color:var(--accent);
+  font-size:26px;
+  margin:8px 0;
+}
+
+.inner-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  min-width:0;
+}
+
+input,select,textarea {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+input[type="checkbox"] {
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  accent-color:var(--accent);
+}
+
+button {
+  border:0;
+  border-radius:8px;
+  padding:11px 13px;
+  background:var(--surface);
+  color:var(--text);
+  cursor:pointer;
+  font-weight:bold;
+  line-height:1.4;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.primary,.active {
+  background:var(--accent);
+  color:var(--accent-text);
+}
+
+.danger {background:#dc2626;color:white}
+.edit {background:#f59e0b;color:#111827}
+.blue {background:#2563eb;color:white}
+.purple {background:#7c3aed;color:white}
+.green {background:#047857;color:white}
+
+.field {margin-bottom:13px}
+
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+
+.status {
+  background:var(--surface);
+  border-radius:9px;
+  padding:12px;
+  margin:12px 0;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+ul {list-style:none}
+
+li,.item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+
+.done {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.overdue {color:var(--danger)}
+.today {color:var(--warning)}
+.success-text {color:var(--accent)}
+
+.badge {
+  display:inline-block;
+  font-size:12px;
+  font-weight:bold;
+  padding:5px 8px;
+  border-radius:6px;
+  margin:8px 5px 5px 0;
+}
+
+.high {background:#7f1d1d;color:#fecaca}
+.medium {background:#713f12;color:#fde68a}
+.low {background:#14532d;color:#bbf7d0}
+.category {background:#263c59;color:#bae6fd}
+.repeat {background:#4c1d95;color:#ddd6fe}
+
+.bar {
+  height:9px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin:8px 0;
+}
+
+.fill {
+  height:100%;
+  background:var(--accent);
+  border-radius:20px;
+  transition:width .25s;
+}
+
+.ring {
+  --angle:0deg;
+  width:180px;
+  max-width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:conic-gradient(
+    var(--accent) var(--angle),
+    var(--border) var(--angle)
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:16px auto;
+}
+
+.ring-inner {
+  width:83%;
+  height:83%;
+  border-radius:50%;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.ring-inner strong {
+  color:var(--accent);
+  font-size:34px;
+}
+
+.center {text-align:center}
+
+.between {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.category-row {margin-bottom:15px}
+
+.form-box,.subtasks {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin:15px 0;
+}
+
+.inline-form {
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.inline-form input {flex:1}
+
+.check-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.check-row span {
+  flex:1;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.check-row button {padding:7px}
+
+/* ТАҚВИМ */
+
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px;
+  margin:15px 0;
+}
+
+.weekday {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:8px 0;
+}
+
+.day {
+  position:relative;
+  min-height:43px;
+  padding:9px 2px;
+}
+
+.day.selected {
+  background:var(--accent);
+  color:var(--accent-text);
+}
+
+.day.current {
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+}
+
+.day.marked::after {
+  content:"";
+  position:absolute;
+  bottom:4px;
+  left:calc(50% - 3px);
+  width:6px;
+  height:6px;
+  background:#f59e0b;
+  border-radius:50%;
+}
+
+/* POMODORO */
+
+.timer-ring {
+  width:260px;
+  --angle:360deg;
+}
+
+.timer-ring .ring-inner {
+  width:92%;
+  height:92%;
+}
+
+#timerDisplay {
+  font-size:clamp(35px,10vw,58px);
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+
+.cycles {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:18px 0;
+}
+
+.dot {
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--border);
+}
+
+.dot.filled {background:var(--accent)}
+
+details {
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin:15px 0;
+}
+
+summary {
+  color:var(--accent);
+  cursor:pointer;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+/* HABIT TRACKER */
+
+.habit-summary {
+  display:grid;
+  grid-template-columns:170px 1fr;
+  align-items:center;
+  gap:18px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:18px;
+}
+
+.habit-summary .ring {
+  width:150px;
+  margin:0 auto;
+}
+
+.habit-summary h3 {
+  color:var(--accent);
+  font-size:24px;
+}
+
+.habit-card,.goal-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:12px;
+  overflow-wrap:anywhere;
+}
+
+.finished {
+  border-left:4px solid #22c55e;
+}
+
+.habit-title {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.habit-title strong {flex:1}
+
+.habit-metrics {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:15px 0;
+}
+
+.habit-metric {
+  background:var(--bg);
+  border-radius:8px;
+  padding:10px 5px;
+  text-align:center;
+}
+
+.habit-metric strong {
+  display:block;
+  color:var(--accent);
+  font-size:18px;
+  margin-bottom:5px;
+}
+
+.habit-metric p {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.habit-week {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+  margin:12px 0;
+}
+
+.week-cell {text-align:center}
+
+.week-cell small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.week-box {
+  width:100%;
+  min-height:33px;
+  padding:5px 0;
+  border-radius:6px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+
+.week-box.checked,
+.habit-day.checked {
+  background:#15803d;
+  color:white;
+}
+
+.week-box.missed,
+.habit-day.missed {
+  background:#7f1d1d;
+  color:#fecaca;
+}
+
+.habit-calendar {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  margin-top:12px;
+}
+
+/* ҚАДАМИ 21: GOAL TRACKER */
+
+.goal-card {
+  border-left:4px solid var(--accent);
+}
+
+.goal-card.finished {
+  border-left-color:#22c55e;
+}
+
+.goal-card.late {
+  border-left-color:var(--danger);
+}
+
+.goal-title {
+  font-size:19px;
+  line-height:1.5;
+  margin-bottom:6px;
+}
+
+.goal-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  margin:10px 0;
+}
+
+.goal-progress {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--bg);
+  border-radius:10px;
+  padding:12px;
+  margin:14px 0;
+}
+
+.goal-progress .ring {
+  width:105px;
+  flex-shrink:0;
+  margin:0;
+}
+
+.goal-progress .ring-inner strong {
+  font-size:25px;
+}
+
+.goal-progress-info {
+  flex:1;
+  min-width:0;
+}
+
+.goal-progress-info strong {
+  color:var(--accent);
+  font-size:22px;
+}
+
+.goal-milestones {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  margin-top:12px;
+}
+
+.goal-completed {
+  color:var(--accent);
+  font-weight:bold;
+  font-size:14px;
+  margin:12px 0;
+}
+
+.goal-status {
+  background:#1e3a5f;
+  color:#bfdbfe;
+}
+
+.goal-status.finished-status {
+  background:#14532d;
+  color:#bbf7d0;
+}
+
+.goal-status.late-status {
+  background:#7f1d1d;
+  color:#fecaca;
+}
+
+/* ТАНЗИМОТ */
+
+.color-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:15px 0;
+}
+
+.color-option {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  padding:0;
+}
+
+.color-option.selected {
+  outline:2px solid var(--text);
+  outline-offset:3px;
+}
+
+.theme-option.selected {
+  outline:2px solid var(--accent);
+}
+
+footer {
+  text-align:center;
+  padding:15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.mobile-nav {display:none}
+
+@media(max-width:700px) {
+  .sidebar {display:none}
+  .main {padding:15px 10px 90px}
+  .header h1 {font-size:25px}
+  .panel {padding:13px}
+  .stats {gap:6px}
+  .stat-card {padding:11px 7px}
+  .stat-card p {font-size:11px}
+  .stat-card h2 {font-size:22px}
+  .grid2,.grid3 {grid-template-columns:1fr}
+  .grid4 {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .calendar-grid {gap:4px}
+  .day {min-height:37px;font-size:12px}
+  .habit-summary {
+    grid-template-columns:105px 1fr;
+    padding:10px;
+    gap:12px;
+  }
+  .habit-summary .ring {width:100px}
+  .habit-summary .ring-inner strong {font-size:25px}
+  .habit-card,.goal-card {padding:11px}
+  .habit-metrics {gap:5px}
+  .habit-metric strong {font-size:16px}
+  .goal-progress {gap:12px}
+  .goal-progress .ring {width:85px}
+  .goal-progress .ring-inner strong {font-size:21px}
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:10;
+    background:var(--panel);
+    border-top:1px solid var(--border);
+    padding:10px 3px;
+    padding-bottom:max(10px,env(safe-area-inset-bottom));
+    justify-content:space-around;
+  }
+  .mobile-nav a {
+    color:var(--text);
+    text-decoration:none;
+    text-align:center;
+    font-size:10px;
+  }
+  .mobile-nav b {
+    display:block;
+    font-size:18px;
+    margin-bottom:4px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+
+<link rel="manifest" href="./manifest.json">
+
+<link rel="icon"
+      type="image/png"
+      href="./icon-192.png">
+
+<link rel="apple-touch-icon"
+      href="./icon-192.png">
+
+<meta name="apple-mobile-web-app-capable"
+      content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="default">
+
+<style id="wolf-pwa-style">
+
+#wolfPwaPanel {
+  max-width: 1200px;
+  margin: 12px auto;
+  padding: 16px;
+  background: var(--panel, #111c30);
+  color: var(--text, #f1f5f9);
+  border: 1px solid var(--border, #263449);
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+}
+
+#wolfPwaPanel h3 {
+  margin: 0 0 10px;
+  color: var(--accent, #00c8ef);
+}
+
+#wolfPwaPanel p {
+  margin: 8px 0;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+#wolfPwaPanel button {
+  background: var(--accent, #00c8ef);
+  color: var(--accent-text, #07111f);
+  padding: 11px 15px;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+#wolfPwaPanel [hidden] {
+  display: none !important;
+}
+
+#wolfNetwork[data-online="true"] {
+  color: #16a34a;
+}
+
+#wolfNetwork[data-online="false"] {
+  color: #f59e0b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">WOLF TECH</div>
+  <p>МАҲСУЛНОКӢ</p>
+  <a href="#analytics">📊 Омори пешрафт</a>
+  <a href="#goalsPanel">🎯 Ҳадафҳои ман</a>
+  <a href="#habitsPanel">🌱 Одатҳои ман</a>
+  <a href="#pomodoro">🍅 Тамаркуз</a>
+  <a href="#calendar">📅 Тақвим</a>
+  <a href="#tasksPanel">✓ Вазифаҳо</a>
+  <a href="#backupPanel">💾 Нусхаи эҳтиётӣ</a>
+  <a href="#settingsPanel">⚙ Танзимот</a>
+</aside>
+
+<main class="main">
+
+<header class="header">
+  <div>
+    <h1>WOLF <span>Tasks</span></h1>
+    <p class="description">
+      Ҳар рӯз як қадам ба сӯи ҳадаф!
+    </p>
+  </div>
+  <button onclick="$('settingsPanel').scrollIntoView()"
+    aria-label="Танзимот">⚙️</button>
+</header>
+
+<section class="stats">
+  <div class="stat-card">
+    <p>Ҳамаи вазифаҳо</p>
+    <h2 id="total">0</h2>
+  </div>
+  <div class="stat-card">
+    <p>Иҷрошуда</p>
+    <h2 id="completed">0</h2>
+  </div>
+  <div class="stat-card">
+    <p>Боқимонда</p>
+    <h2 id="remaining">0</h2>
+  </div>
+</section>
+
+<!-- ОМОРИ УМУМӢ -->
+
+<section class="panel" id="analytics">
+  <h2>📊 Омори пешрафт</h2>
+
+  <div class="grid2">
+    <div class="inner-card center">
+      <h3>Пешрафти вазифаҳо</h3>
+      <div class="ring" id="progressCircle">
+        <div class="ring-inner">
+          <strong id="progressPercent">0%</strong>
+          <p>Иҷрошуда</p>
+        </div>
+      </div>
+      <p id="progressDescription"></p>
+    </div>
+
+    <div class="inner-card">
+      <h3>Категорияҳо</h3>
+      <div id="categoryChart"></div>
+    </div>
+  </div>
+
+  <div class="grid4" style="margin-top:12px">
+    <div class="inner-card">
+      <strong id="todayCount">0</strong>
+      <p>Вазифаҳои имрӯз</p>
+    </div>
+    <div class="inner-card">
+      <strong id="overdueCount">0</strong>
+      <p>Муҳлат гузаштааст</p>
+    </div>
+    <div class="inner-card">
+      <strong id="highCount">0</strong>
+      <p>Афзалияти баланд</p>
+    </div>
+    <div class="inner-card">
+      <strong id="repeatCount">0</strong>
+      <p>Такроршаванда</p>
+    </div>
+  </div>
+
+  <div class="status" id="analyticsMessage"></div>
+</section>
+
+<!-- ҚАДАМИ 21: ҲАДАФҲО -->
+
+<section class="panel" id="goalsPanel">
+  <h2>🎯 Ҳадафҳои ман</h2>
+
+  <p class="description">
+    Ҳадафҳои калонро ба марҳилаҳои хурд
+    тақсим кунед ва пешрафти худро назорат намоед.
+  </p>
+
+  <div class="grid4">
+    <div class="inner-card">
+      <strong id="goalTotal">0</strong>
+      <p>Ҳамаи ҳадафҳо</p>
+    </div>
+    <div class="inner-card">
+      <strong id="goalActive">0</strong>
+      <p>Дар ҷараён</p>
+    </div>
+    <div class="inner-card">
+      <strong id="goalDone">0</strong>
+      <p>🏆 Анҷомёфта</p>
+    </div>
+    <div class="inner-card">
+      <strong id="goalOverdue">0</strong>
+      <p>Муҳлат гузаштааст</p>
+    </div>
+  </div>
+
+  <div class="inner-card center" style="margin-top:12px">
+    <h3>Пешрафти умумии ҳадафҳо</h3>
+    <div class="ring" id="goalRing">
+      <div class="ring-inner">
+        <strong id="goalPercent">0%</strong>
+        <p>Пешрафт</p>
+      </div>
+    </div>
+    <p id="goalProgressText"></p>
+  </div>
+
+  <div class="form-box">
+    <h3>➕ Сохтани ҳадафи нав</h3>
+
+    <form id="goalForm">
+
+      <div class="field">
+        <label for="goalName">Номи ҳадаф:</label>
+        <input id="goalName"
+          maxlength="150"
+          placeholder="Масалан: Омӯзиши забони олмонӣ"
+          required>
+      </div>
+
+      <div class="field">
+        <label for="goalDescription">
+          Тавсифи ҳадаф:
+        </label>
+        <textarea id="goalDescription"
+          maxlength="2000"
+          placeholder="Чаро ин ҳадаф барои Шумо муҳим аст?"></textarea>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="goalCategory">Категория:</label>
+          <select id="goalCategory"></select>
+        </div>
+
+        <div class="field">
+          <label for="goalPriority">Афзалият:</label>
+          <select id="goalPriority">
+            <option value="medium">🟡 Миёна</option>
+            <option value="high">🔴 Баланд</option>
+            <option value="low">🟢 Паст</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="goalType">Навъи ҳадаф:</label>
+          <select id="goalType">
+            <option value="short">Кӯтоҳмуддат</option>
+            <option value="long">Дарозмуддат</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="goalDeadline">
+            Муҳлати расидан ба ҳадаф:
+          </label>
+          <input type="date" id="goalDeadline">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goalMilestones">
+          Марҳилаҳои ҳадаф:
+        </label>
+        <textarea id="goalMilestones"
+          maxlength="5000"
+          placeholder="Ҳар марҳиларо дар сатри алоҳида нависед."></textarea>
+      </div>
+
+      <button type="submit" class="primary">
+        + Сохтани ҳадаф
+      </button>
+    </form>
+  </div>
+
+  <div class="field">
+    <input id="goalSearch"
+      placeholder="Ҷустуҷӯи ҳадаф..."
+      oninput="renderGoals()">
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="goalFilter">Ҳолати ҳадаф:</label>
+      <select id="goalFilter"
+        onchange="renderGoals()">
+        <option value="all">Ҳамаи ҳадафҳо</option>
+        <option value="active">Дар ҷараён</option>
+        <option value="done">Анҷомёфта</option>
+        <option value="overdue">Муҳлат гузаштааст</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="goalTypeFilter">Навъи ҳадаф:</label>
+      <select id="goalTypeFilter"
+        onchange="renderGoals()">
+        <option value="all">Ҳамаи намудҳо</option>
+        <option value="short">Кӯтоҳмуддат</option>
+        <option value="long">Дарозмуддат</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="status" id="goalStatus" role="status">
+    Аввалин ҳадафи худро созед!
+  </div>
+
+  <p class="description" id="goalEmpty">
+    Ҳадафе вуҷуд надорад.
+  </p>
+
+  <div id="goalList"></div>
+</section>
+
+<!-- ОДАТҲО -->
+
+<section class="panel" id="habitsPanel">
+  <h2>🌱 Одатҳои ман</h2>
+
+  <div class="habit-summary">
+    <div class="ring" id="habitRing">
+      <div class="ring-inner">
+        <strong id="habitPercent">0%</strong>
+        <p class="muted">Имрӯз</p>
+      </div>
+    </div>
+    <div>
+      <h3 id="habitTodayCount">0 / 0</h3>
+      <p class="muted">Одатҳои иҷрошуда</p>
+      <p class="description" id="habitMessage"></p>
+    </div>
+  </div>
+
+  <div class="grid4">
+    <div class="inner-card">
+      <strong id="habitTotal">0</strong>
+      <p>Ҳамаи одатҳо</p>
+    </div>
+    <div class="inner-card">
+      <strong id="habitBestStreak">0</strong>
+      <p>🏆 Рекорд</p>
+    </div>
+    <div class="inner-card">
+      <strong id="habitWeekPercent">0%</strong>
+      <p>7 рӯзи охир</p>
+    </div>
+    <div class="inner-card">
+      <strong id="habitAllChecks">0</strong>
+      <p>Ҳамаи қайдҳо</p>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h3>➕ Одати нав</h3>
+
+    <form id="habitForm">
+      <div class="field">
+        <label for="habitInput">Номи одат:</label>
+        <input id="habitInput"
+          maxlength="150"
+          placeholder="Масалан: Китоб хондан"
+          required>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="habitIcon">Нишона:</label>
+          <select id="habitIcon">
+            <option value="🎯">🎯 Ҳадаф</option>
+            <option value="📚">📚 Омӯзиш</option>
+            <option value="📖">📖 Китоб</option>
+            <option value="💻">💻 Барномасозӣ</option>
+            <option value="🏃">🏃 Варзиш</option>
+            <option value="💧">💧 Об нӯшидан</option>
+            <option value="🌅">🌅 Барвақт хестан</option>
+            <option value="🌙">🌙 Хоб</option>
+            <option value="💰">💰 Сарфакорӣ</option>
+            <option value="🌱">🌱 Рушди шахсӣ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="habitStart">Санаи оғоз:</label>
+          <input type="date" id="habitStart">
+        </div>
+      </div>
+
+      <button class="primary" type="submit">
+        + Илова кардани одат
+      </button>
+    </form>
+  </div>
+
+  <select id="habitFilter" onchange="renderHabits()">
+    <option value="all">Ҳамаи одатҳо</option>
+    <option value="pending">Иҷронашудаи имрӯз</option>
+    <option value="done">Иҷрошудаи имрӯз</option>
+  </select>
+
+  <div class="status" id="habitStatus" role="status">
+    Одатҳо дар дастгоҳ нигоҳ дошта мешаванд.
+  </div>
+
+  <p class="description" id="habitEmpty"></p>
+  <div id="habitList"></div>
+</section>
+
+<!-- POMODORO -->
+
+<section class="panel center" id="pomodoro">
+  <h2>🍅 Таймери Pomodoro</h2>
+
+  <div class="actions" style="justify-content:center">
+    <button id="focusMode"
+      onclick="setTimerMode('focus')">🍅 Тамаркуз</button>
+    <button id="shortMode"
+      onclick="setTimerMode('short')">☕ Истироҳати кӯтоҳ</button>
+    <button id="longMode"
+      onclick="setTimerMode('long')">🌴 Истироҳати дароз</button>
+  </div>
+
+  <div class="ring timer-ring" id="timerRing">
+    <div class="ring-inner">
+      <strong id="timerDisplay">25:00</strong>
+      <p class="muted" id="timerLabel">Вақти тамаркуз</p>
+    </div>
+  </div>
+
+  <div class="cycles" id="timerCycles"></div>
+
+  <div class="field">
+    <label for="focusTask">Вазифа барои тамаркуз:</label>
+    <select id="focusTask"
+      onchange="selectFocusTask()"></select>
+  </div>
+
+  <div class="actions" style="justify-content:center">
+    <button class="primary" id="startTimerBtn"
+      onclick="startTimer()">▶ Оғоз</button>
+    <button id="pauseTimerBtn"
+      onclick="pauseTimer()">⏸ Таваққуф</button>
+    <button onclick="resetTimer()">↻ Аз нав</button>
+  </div>
+
+  <div class="status" id="timerStatus" role="status">
+    Барои тамаркуз омодаед?
+  </div>
+
+  <div class="grid4">
+    <div class="inner-card">
+      <strong id="pomodoroCount">0</strong>
+      <p>Давраҳои анҷомёфта</p>
+    </div>
+    <div class="inner-card">
+      <strong id="focusMinutes">0</strong>
+      <p>Дақиқаҳои тамаркуз</p>
+    </div>
+    <div class="inner-card">
+      <strong id="todayPomodoros">0</strong>
+      <p>Давраҳои имрӯз</p>
+    </div>
+    <div class="inner-card">
+      <strong id="todayFocusMinutes">0</strong>
+      <p>Дақиқаҳои имрӯз</p>
+    </div>
+  </div>
+
+  <details>
+    <summary>⚙ Танзимоти таймер</summary>
+
+    <div class="grid3">
+      <div class="field">
+        <label for="focusDuration">Тамаркуз</label>
+        <input type="number" id="focusDuration"
+          min="1" max="180">
+      </div>
+      <div class="field">
+        <label for="shortDuration">Истироҳати кӯтоҳ</label>
+        <input type="number" id="shortDuration"
+          min="1" max="180">
+      </div>
+      <div class="field">
+        <label for="longDuration">Истироҳати дароз</label>
+        <input type="number" id="longDuration"
+          min="1" max="180">
+      </div>
+    </div>
+
+    <p class="muted">Вақт бо дақиқа муайян мешавад.</p>
+
+    <div class="actions">
+      <button class="primary"
+        onclick="saveTimerDurations()">Захира кардан</button>
+      <button onclick="applyTimerDurations(timerDefaults)">
+        Танзимоти ибтидоӣ
+      </button>
+    </div>
+  </details>
+
+  <h3>📜 Таърихи тамаркуз</h3>
+  <p class="description" id="historyEmpty">
+    Ҳоло даврае анҷом наёфтааст.
+  </p>
+  <ul id="focusHistory" style="text-align:left"></ul>
+
+  <button class="danger" onclick="clearFocusHistory()">
+    Тоза кардани таърих
+  </button>
+</section>
+
+<!-- ТАҚВИМ -->
+
+<section class="panel" id="calendar">
+  <h2>📅 Тақвими ман</h2>
+
+  <div class="between">
+    <button onclick="changeMonth(-1)"
+      aria-label="Моҳи гузашта">‹</button>
+    <strong id="monthTitle"></strong>
+    <button onclick="changeMonth(1)"
+      aria-label="Моҳи оянда">›</button>
+  </div>
+
+  <div class="actions">
+    <button class="primary" onclick="goToday()">Имрӯз</button>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+
+  <h3 id="selectedDateTitle"></h3>
+
+  <p class="description" id="calendarEmpty">
+    Барои ин рӯз вазифа ё ҳадаф вуҷуд надорад.
+  </p>
+
+  <ul id="dayTasks"></ul>
+</section>
+
+<!-- ВАЗИФАҲО -->
+
+<section class="panel" id="tasksPanel">
+  <h2>✓ Вазифаҳои ман</h2>
+
+  <div class="field">
+    <label for="taskInput">Номи вазифа:</label>
+    <input id="taskInput"
+      placeholder="Вазифаи навро нависед...">
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="dueDate">Муҳлати иҷро:</label>
+      <input type="date" id="dueDate"
+        onchange="updateRepeatPreview()">
+    </div>
+    <div class="field">
+      <label for="reminderInput">Ёдраскунӣ:</label>
+      <input type="datetime-local" id="reminderInput">
+    </div>
+    <div class="field">
+      <label for="categoryInput">Категория:</label>
+      <select id="categoryInput"></select>
+    </div>
+    <div class="field">
+      <label for="priorityInput">Афзалият:</label>
+      <select id="priorityInput">
+        <option value="medium">🟡 Миёна</option>
+        <option value="high">🔴 Баланд</option>
+        <option value="low">🟢 Паст</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="repeatInput">Такрори вазифа:</label>
+    <select id="repeatInput"
+      onchange="updateRepeatPreview()">
+      <option value="none">Бе такрор</option>
+      <option value="daily">Ҳаррӯза</option>
+      <option value="weekly">Ҳарҳафтаина</option>
+      <option value="monthly">Ҳармоҳа</option>
+      <option value="yearly">Ҳарсола</option>
+    </select>
+  </div>
+
+  <div class="status" id="repeatPreview" hidden></div>
+
+  <button class="primary" onclick="addTask()">
+    + Илова кардани вазифа
+  </button>
+
+  <p class="description" id="repeatStatus" role="status"></p>
+
+  <button class="blue" onclick="enableNotifications()">
+    🔔 Фаъол кардани огоҳиномаҳо
+  </button>
+
+  <div class="status" id="noticeStatus"></div>
+
+  <input id="searchInput"
+    placeholder="Ҷустуҷӯи вазифа..."
+    oninput="showTasks()">
+
+  <div class="actions">
+    <button id="allBtn" class="active"
+      onclick="setFilter('all')">Ҳама</button>
+    <button id="activeBtn"
+      onclick="setFilter('active')">Иҷронашуда</button>
+    <button id="doneBtn"
+      onclick="setFilter('done')">Иҷрошуда</button>
+  </div>
+
+  <div class="grid3" style="margin-bottom:15px">
+    <select id="categoryFilter"
+      onchange="showTasks()"></select>
+
+    <select id="priorityFilter"
+      onchange="showTasks()">
+      <option value="all">Ҳамаи афзалиятҳо</option>
+      <option value="high">Баланд</option>
+      <option value="medium">Миёна</option>
+      <option value="low">Паст</option>
+    </select>
+
+    <select id="repeatFilter"
+      onchange="showTasks()">
+      <option value="all">Ҳамаи намудҳо</option>
+      <option value="recurring">Такроршаванда</option>
+      <option value="none">Бе такрор</option>
+      <option value="daily">Ҳаррӯза</option>
+      <option value="weekly">Ҳарҳафтаина</option>
+      <option value="monthly">Ҳармоҳа</option>
+      <option value="yearly">Ҳарсола</option>
+    </select>
+  </div>
+
+  <p class="description" id="empty">
+    Вазифае ёфт нашуд.
+  </p>
+
+  <ul id="taskList"></ul>
+</section>
+
+<!-- НУСХАИ ЭҲТИЁТӢ -->
+
+<section class="panel" id="backupPanel">
+  <h2>💾 Нусхаи эҳтиётӣ</h2>
+
+  <p class="description">
+    Вазифаҳо, ҳадафҳо, одатҳо, таърихи
+    тамаркуз ва танзимотро дар як файли
+    JSON нигоҳ доред.
+  </p>
+
+  <div class="actions">
+    <button class="green" onclick="exportTasks()">
+      ⬇ Захира кардани нусха
+    </button>
+    <button class="blue"
+      onclick="$('importFile').click()">
+      ⬆ Барқарор кардани маълумот
+    </button>
+  </div>
+
+  <input type="file" id="importFile"
+    accept=".json,application/json"
+    hidden onchange="importTasks(event)">
+
+  <p class="description today">
+    Диққат: барқарорсозӣ маълумоти
+    бахшҳои дохили файлро иваз мекунад.
+  </p>
+
+  <div class="status" id="backupStatus" role="status">
+    Нусхаи эҳтиётӣ ҳоло сохта нашудааст.
+  </div>
+</section>
+
+<!-- ТАНЗИМОТ -->
+
+<section class="panel" id="settingsPanel">
+  <h2>⚙️ Танзимоти шахсӣ</h2>
+
+  <h3>Мавзӯи барнома</h3>
+
+  <div class="actions">
+    <button class="theme-option" data-mode="light"
+      onclick="setTheme('light')">☀️ Равшан</button>
+    <button class="theme-option" data-mode="dark"
+      onclick="setTheme('dark')">🌙 Торик</button>
+    <button class="theme-option" data-mode="auto"
+      onclick="setTheme('auto')">📱 Худкор</button>
+  </div>
+
+  <h3>🎨 Ранги асосӣ</h3>
+  <div class="color-options" id="colorOptions"></div>
+
+  <button onclick="resetSettings()">
+    ↻ Танзимоти ибтидоӣ
+  </button>
+
+  <div class="status" id="settingsStatus"></div>
+</section>
+
+<footer>
+  WOLF TECH © 2026 | WOLF Tasks | Қадами 22
+</footer>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+  <a href="#analytics"><b>📊</b>Омор</a>
+  <a href="#goalsPanel"><b>🎯</b>Ҳадафҳо</a>
+  <a href="#habitsPanel"><b>🌱</b>Одатҳо</a>
+  <a href="#pomodoro"><b>🍅</b>Тамаркуз</a>
+  <a href="#calendar"><b>📅</b>Тақвим</a>
+  <a href="#tasksPanel"><b>✓</b>Вазифаҳо</a>
+</nav>
+
+<script>
+
+/* ======================================
+   ФУНКСИЯҲОИ УМУМӢ
+====================================== */
+
+const $ = id => document.getElementById(id);
+
+function el(tag,cls,text) {
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(text !== undefined) node.textContent = text;
+  return node;
+}
+
+function btn(text,cls,action) {
+  const node = el("button",cls,text);
+  node.type = "button";
+  node.onclick = action;
+  return node;
+}
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function makeId() {
+  if(window.crypto && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  return Date.now().toString(36)+"-"+
+    Math.random().toString(36).slice(2)+"-"+
+    Math.random().toString(36).slice(2);
+}
+
+function percent(done,total) {
+  return total ? Math.round(done/total*100) : 0;
+}
+
+function bar(value) {
+  const track = el("div","bar");
+  const fill = el("div","fill");
+
+  fill.style.width = value+"%";
+
+  track.setAttribute("role","progressbar");
+  track.setAttribute("aria-valuemin","0");
+  track.setAttribute("aria-valuemax","100");
+  track.setAttribute("aria-valuenow",value);
+
+  track.appendChild(fill);
+  return track;
+}
+
+function setRing(id,value) {
+  $(id).style.setProperty(
+    "--angle",value*3.6+"deg"
+  );
+}
+
+function makeRing(value) {
+  const ring = el("div","ring");
+  const inner = el("div","ring-inner");
+
+  ring.style.setProperty("--angle",value*3.6+"deg");
+  inner.appendChild(el("strong","",value+"%"));
+  ring.appendChild(inner);
+
+  return ring;
+}
+
+/* НИГОҲДОРИИ МАЪЛУМОТ */
+
+const blocked = new Set();
+
+function load(key,fallback,normalize) {
+  try {
+    const raw = localStorage.getItem(key);
+
+    return raw === null
+      ? clone(fallback)
+      : normalize(JSON.parse(raw));
+
+  } catch(error) {
+    blocked.add(key);
+    return clone(fallback);
+  }
+}
+
+function save(key,value) {
+  if(blocked.has(key)) {
+    alert("Маълумоти пешина хонда нашуд: "+key+
+      ". Нусхаи эҳтиётиро барқарор кунед.");
+    return false;
+  }
+
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  } catch(error) {
+    alert("Маълумот захира нашуд. "+
+      "Фазои нигоҳдориро санҷед.");
+    return false;
+  }
+}
+
+function uniqueIds(list) {
+  if(new Set(list.map(item=>item.id)).size !== list.length) {
+    throw new Error("Шиносаҳои такрорӣ ёфт шуданд.");
+  }
+  return list;
+}
+
+/* ======================================
+   САНАҲО
+====================================== */
+
+const months = [
+  "январ","феврал","март","апрел",
+  "май","июн","июл","август",
+  "сентябр","октябр","ноябр","декабр"
+];
+
+const weekdays = [
+  "Дш","Сш","Чш","Пш","Ҷм","Шн","Яш"
+];
+
+function dateString(date) {
+  return String(date.getFullYear()).padStart(4,"0")+"-"+
+    String(date.getMonth()+1).padStart(2,"0")+"-"+
+    String(date.getDate()).padStart(2,"0");
+}
+
+function getToday() {
+  return dateString(new Date());
+}
+
+function parseDate(value) {
+  const [y,m,d] = value.split("-").map(Number);
+  const date = new Date(2000,0,1,12);
+  date.setFullYear(y,m-1,d);
+  return date;
+}
+
+function validDate(value) {
+  return typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    value >= "0001-01-01" &&
+    dateString(parseDate(value)) === value;
+}
+
+function addDays(value,amount) {
+  const date = parseDate(value);
+  date.setDate(date.getDate()+amount);
+  return dateString(date);
+}
+
+function dayDifference(a,b) {
+  return Math.round((
+    Date.parse(b+"T00:00:00Z")-
+    Date.parse(a+"T00:00:00Z")
+  )/86400000);
+}
+
+function formatDate(value) {
+  if(!validDate(value)) return "Таъин нашудааст";
+
+  const date = parseDate(value);
+
+  return date.getDate()+" "+
+    months[date.getMonth()]+"и "+
+    date.getFullYear();
+}
+
+function monthLabel(date) {
+  const name = months[date.getMonth()];
+
+  return name.charAt(0).toUpperCase()+
+    name.slice(1)+" "+date.getFullYear();
+}
+
+function validReminder(value) {
+  if(value === "") return true;
+
+  return typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value) &&
+    validDate(value.slice(0,10)) &&
+    Number(value.slice(11,13)) < 24 &&
+    Number(value.slice(14,16)) < 60 &&
+    Number.isFinite(new Date(value).getTime());
+}
+
+function formatReminder(value) {
+  return value
+    ? formatDate(value.slice(0,10))+
+      ", "+value.slice(11,16)
+    : "Таъин нашудааст";
+}
+
+function formatTimestamp(value) {
+  const date = new Date(value);
+
+  return formatDate(dateString(date))+", "+
+    String(date.getHours()).padStart(2,"0")+":"+
+    String(date.getMinutes()).padStart(2,"0");
+}
+
+/* ======================================
+   ТАНЗИМОТ
+====================================== */
+
+const defaultSettings = {
+  theme:"dark",
+  accent:"cyan"
+};
+
+const palettes = {
+  cyan:["#00c8ef","#007b91","Фирӯзӣ"],
+  blue:["#60a5fa","#2563eb","Кабуд"],
+  green:["#4ade80","#15803d","Сабз"],
+  purple:["#c084fc","#7e22ce","Бунафш"],
+  orange:["#fbbf24","#b45309","Норанҷӣ"],
+  pink:["#f472b6","#be185d","Гулобӣ"]
+};
+
+function normalizeSettings(data) {
+  if(!data || typeof data !== "object") {
+    throw new Error("Танзимоти нодуруст.");
+  }
+
+  return {
+    theme:["dark","light","auto"].includes(data.theme)
+      ? data.theme : "dark",
+
+    accent:Object.keys(palettes).includes(data.accent)
+      ? data.accent : "cyan"
+  };
+}
+
+let settings = load(
+  "wolfSettings",defaultSettings,normalizeSettings
+);
+
+const systemTheme = matchMedia(
+  "(prefers-color-scheme: dark)"
+);
+
+function applySettings() {
+  const theme = settings.theme === "auto"
+    ? (systemTheme.matches?"dark":"light")
+    : settings.theme;
+
+  const index = theme === "dark" ? 0 : 1;
+
+  document.documentElement.dataset.theme = theme;
+
+  document.documentElement.style.setProperty(
+    "--accent",palettes[settings.accent][index]
+  );
+
+  document.documentElement.style.setProperty(
+    "--accent-text",
+    theme === "dark" ? "#07111f" : "#ffffff"
+  );
+
+  document.querySelectorAll(".theme-option")
+    .forEach(node=>{
+      const selected = node.dataset.mode===settings.theme;
+
+      node.classList.toggle("selected",selected);
+      node.setAttribute("aria-pressed",selected);
+    });
+
+  $("colorOptions").innerHTML = "";
+
+  Object.keys(palettes).forEach(key=>{
+    const selected = key === settings.accent;
+
+    const node = btn(
+      selected?"✓":"",
+      "color-option"+(selected?" selected":""),
+      ()=>changeSettings({...settings,accent:key})
+    );
+
+    node.style.background = palettes[key][index];
+    node.style.color = theme==="dark"?"#07111f":"#ffffff";
+    node.title = palettes[key][2];
+    node.setAttribute("aria-label",palettes[key][2]);
+    node.setAttribute("aria-pressed",selected);
+
+    $("colorOptions").appendChild(node);
+  });
+}
+
+function changeSettings(next) {
+  if(!save("wolfSettings",next)) return;
+
+  settings = next;
+  applySettings();
+
+  $("settingsStatus").textContent =
+    "✓ Танзимот захира шуд.";
+}
+
+function setTheme(theme) {
+  changeSettings({...settings,theme});
+}
+
+function resetSettings() {
+  if(confirm("Танзимоти намудро барқарор мекунед?")) {
+    changeSettings({...defaultSettings});
+  }
+}
+
+if(systemTheme.addEventListener) {
+  systemTheme.addEventListener("change",applySettings);
+} else if(systemTheme.addListener) {
+  systemTheme.addListener(applySettings);
+}
+
+/* ======================================
+   КАТЕГОРИЯҲО
+====================================== */
+
+const categories = {
+  work:"💼 Кор",
+  study:"📚 Омӯзиш",
+  personal:"🏠 Шахсӣ",
+  shopping:"🛒 Харид",
+  projects:"🎯 Лоиҳаҳо",
+  other:"📌 Дигар"
+};
+
+const priorities = ["high","medium","low"];
+
+const priorityLabels = {
+  high:"🔴 Афзалияти баланд",
+  medium:"🟡 Афзалияти миёна",
+  low:"🟢 Афзалияти паст"
+};
+
+const repeatTypes = {
+  none:"Бе такрор",
+  daily:"Ҳаррӯза",
+  weekly:"Ҳарҳафтаина",
+  monthly:"Ҳармоҳа",
+  yearly:"Ҳарсола"
+};
+
+const goalTypes = {
+  short:"Кӯтоҳмуддат",
+  long:"Дарозмуддат"
+};
+
+$("categoryFilter").add(
+  new Option("Ҳамаи категорияҳо","all")
+);
+
+Object.keys(categories).forEach(key=>{
+  ["categoryInput","categoryFilter","goalCategory"]
+    .forEach(id=>{
+      $(id).add(new Option(categories[key],key));
+    });
+});
+
+function normalizeCategory(value) {
+  return Object.keys(categories).includes(value)
+    ? value : "other";
+}
+
+function normalizePriority(value) {
+  return priorities.includes(value)
+    ? value : "medium";
+}
+
+function normalizeChecks(list) {
+  if(!Array.isArray(list)) return [];
+
+  return list.filter(item=>
+    item && typeof item.name==="string" &&
+    item.name.trim()
+  ).map(item=>({
+    name:item.name.trim(),
+    done:item.done===true
+  }));
+}
+
+function checkProgress(list) {
+  const total = list.length;
+  const completed = list.filter(item=>item.done).length;
+
+  return {
+    total,
+    completed,
+    percent:percent(completed,total)
+  };
+}
+
+/* ======================================
+   ВАЗИФАҲО
+====================================== */
+
+function normalizeTask(task) {
+  if(!task || typeof task.name!=="string" ||
+    !task.name.trim()) {
+    throw new Error("Вазифаи нодуруст.");
+  }
+
+  const repeat = Object.keys(repeatTypes)
+    .includes(task.repeat) ? task.repeat : "none";
+
+  const dueDate = validDate(task.dueDate)
+    ? task.dueDate
+    : repeat!=="none" ? getToday() : "";
+
+  const anchor = Number(task.repeatAnchorDay);
+
+  return {
+    id:typeof task.id==="string" && task.id
+      ? task.id : makeId(),
+
+    name:task.name,
+    done:task.done===true,
+    dueDate,
+
+    reminderAt:validReminder(task.reminderAt)
+      ? task.reminderAt : "",
+
+    notified:task.notified===true,
+
+    category:normalizeCategory(task.category),
+    priority:normalizePriority(task.priority),
+    subtasks:normalizeChecks(task.subtasks),
+
+    repeat,
+
+    repeatAnchorDay:
+      Number.isInteger(anchor) &&
+      anchor>=1 && anchor<=31
+      ? anchor
+      : parseDate(dueDate||getToday()).getDate(),
+
+    nextGenerated:task.nextGenerated===true,
+
+    nextTaskId:typeof task.nextTaskId==="string"
+      ? task.nextTaskId : "",
+
+    previousTaskId:typeof task.previousTaskId==="string"
+      ? task.previousTaskId : ""
+  };
+}
+
+function normalizeTasks(data) {
+  if(!Array.isArray(data)) {
+    throw new Error("Рӯйхати вазифаҳо нодуруст аст.");
+  }
+
+  return uniqueIds(data.map(normalizeTask));
+}
+
+let tasks = load("wolfTasks",[],normalizeTasks);
+
+let currentFilter = "all";
+const expandedTasks = new Set();
+
+let calendarDate = new Date();
+let selectedDate = getToday();
+
+function refreshTasks() {
+  showTasks();
+  renderCalendar();
+  renderFocusTaskOptions();
+}
+
+function changeTasks(action) {
+  const previous = clone(tasks);
+
+  action();
+
+  if(!save("wolfTasks",tasks)) {
+    tasks = previous;
+    refreshTasks();
+    return false;
+  }
+
+  refreshTasks();
+  return true;
+}
+
+/* ТАКРОРИ ВАЗИФАҲО */
+
+function getNextDate(value,repeat,anchorDay) {
+  if(!validDate(value) || repeat==="none") return "";
+
+  const date = parseDate(value);
+  const anchor = anchorDay || date.getDate();
+
+  if(repeat==="daily") {
+    date.setDate(date.getDate()+1);
+
+  } else if(repeat==="weekly") {
+    date.setDate(date.getDate()+7);
+
+  } else if(repeat==="monthly" || repeat==="yearly") {
+    date.setDate(1);
+
+    date.setMonth(
+      date.getMonth()+(repeat==="monthly"?1:12)
+    );
+
+    const last = new Date(date);
+    last.setMonth(last.getMonth()+1,0);
+
+    date.setDate(Math.min(anchor,last.getDate()));
+  }
+
+  const result = dateString(date);
+
+  return validDate(result) ? result : "";
+}
+
+function shiftReminder(task,nextDate) {
+  if(!task.reminderAt) return "";
+
+  const difference = dayDifference(
+    task.dueDate,nextDate
+  );
+
+  const result = addDays(
+    task.reminderAt.slice(0,10),difference
+  )+"T"+task.reminderAt.slice(11,16);
+
+  return validReminder(result)?result:"";
+}
+
+function updateRepeatPreview() {
+  const repeat = $("repeatInput").value;
+
+  $("repeatPreview").hidden = repeat==="none";
+
+  if(repeat!=="none") {
+    const next = getNextDate(
+      $("dueDate").value||getToday(),repeat
+    );
+
+    $("repeatPreview").textContent =
+      "🔁 Муҳлати навбатӣ: "+formatDate(next)+
+      ". Нусхаи нав пас аз анҷоми вазифа сохта мешавад.";
+  }
+}
+
+function createNextTask(task) {
+  if(task.repeat==="none" ||
+     task.nextGenerated ||
+     tasks.some(t=>t.previousTaskId===task.id)) {
+    return null;
+  }
+
+  const nextDate = getNextDate(
+    task.dueDate,task.repeat,task.repeatAnchorDay
+  );
+
+  if(!nextDate) return null;
+
+  const next = {
+    ...clone(task),
+    id:makeId(),
+    done:false,
+    dueDate:nextDate,
+    reminderAt:shiftReminder(task,nextDate),
+    notified:false,
+
+    subtasks:task.subtasks.map(s=>({
+      name:s.name,done:false
+    })),
+
+    nextGenerated:false,
+    nextTaskId:"",
+    previousTaskId:task.id
+  };
+
+  task.nextGenerated = true;
+  task.nextTaskId = next.id;
+
+  tasks.push(next);
+  return next;
+}
+
+function toggleTask(task) {
+  if(task.done && task.nextGenerated &&
+    !confirm(
+      "Вазифаро боз мекунед? "+
+      "Нусхаи навбатӣ нигоҳ дошта мешавад."
+    )) return;
+
+  let next = null;
+
+  if(changeTasks(()=>{
+    task.done = !task.done;
+    if(task.done) next = createNextTask(task);
+  })) {
+    $("repeatStatus").textContent = next
+      ? "✓ Вазифаи навбатӣ: "+next.name+
+        " — "+formatDate(next.dueDate)
+      : "✓ Вазъияти вазифа тағйир ёфт.";
+
+    checkReminders();
+  }
+}
+
+function editRepeat(task) {
+  if(task.done || task.nextGenerated) {
+    alert("Такрори вазифаи навбатии иҷронашударо тағйир диҳед.");
+    return;
+  }
+
+  const keys = Object.keys(repeatTypes);
+
+  const value = prompt(
+    "0 - Бе такрор\n1 - Ҳаррӯза\n"+
+    "2 - Ҳарҳафтаина\n3 - Ҳармоҳа\n4 - Ҳарсола",
+    String(keys.indexOf(task.repeat))
+  );
+
+  if(value===null) return;
+
+  if(!/^[0-4]$/.test(value.trim())) {
+    alert("Рақами нодуруст!");
+    return;
+  }
+
+  changeTasks(()=>{
+    task.repeat = keys[Number(value)];
+
+    if(task.repeat!=="none" && !task.dueDate) {
+      task.dueDate = getToday();
+    }
+
+    task.repeatAnchorDay = parseDate(
+      task.dueDate||getToday()
+    ).getDate();
+  });
+}
+
+/* ИЛОВАИ ВАЗИФА */
+
+function addTask() {
+  const name = $("taskInput").value.trim();
+  const dueDate = $("dueDate").value;
+  const reminderAt = $("reminderInput").value;
+
+  if(!name) {
+    alert("Номи вазифаро нависед!");
+    return;
+  }
+
+  if((dueDate && !validDate(dueDate)) ||
+    !validReminder(reminderAt)) {
+    alert("Сана ё вақт нодуруст аст.");
+    return;
+  }
+
+  const task = normalizeTask({
+    name,
+    dueDate,
+    reminderAt,
+    category:$("categoryInput").value,
+    priority:$("priorityInput").value,
+    repeat:$("repeatInput").value,
+    done:false,
+    subtasks:[]
+  });
+
+  if(!changeTasks(()=>tasks.push(task))) return;
+
+  $("taskInput").value = "";
+  $("dueDate").value = "";
+  $("reminderInput").value = "";
+  $("categoryInput").value = "work";
+  $("priorityInput").value = "medium";
+  $("repeatInput").value = "none";
+
+  $("repeatStatus").textContent = "✓ Вазифа илова шуд.";
+
+  updateRepeatPreview();
+  checkReminders();
+}
+
+$("taskInput").addEventListener("keydown",event=>{
+  if(event.key==="Enter") {
+    event.preventDefault();
+    addTask();
+  }
+});
+
+function askCategory(current) {
+  const keys = Object.keys(categories);
+
+  const message = keys.map((key,index)=>
+    (index+1)+" - "+categories[key]
+  ).join("\n");
+
+  const value = prompt(
+    "Категория:\n"+message,
+    String(keys.indexOf(current)+1)
+  );
+
+  if(value===null) return null;
+
+  if(!/^[1-6]$/.test(value.trim())) {
+    alert("Категория нодуруст аст.");
+    return null;
+  }
+
+  return keys[Number(value)-1];
+}
+
+function askPriority(current) {
+  const value = prompt(
+    "1 - Баланд\n2 - Миёна\n3 - Паст",
+    String(priorities.indexOf(current)+1)
+  );
+
+  if(value===null) return null;
+
+  if(!/^[1-3]$/.test(value.trim())) {
+    alert("Афзалият нодуруст аст.");
+    return null;
+  }
+
+  return priorities[Number(value)-1];
+}
+
+function editTask(task) {
+  const name = prompt("Номи нави вазифа:",task.name);
+
+  if(name===null || !name.trim()) return;
+
+  const category = askCategory(task.category);
+  if(category===null) return;
+
+  const priority = askPriority(task.priority);
+  if(priority===null) return;
+
+  changeTasks(()=>{
+    task.name = name.trim();
+    task.category = category;
+    task.priority = priority;
+  });
+}
+
+function editDueDate(task) {
+  const value = prompt(
+    "Муҳлати иҷро (YYYY-MM-DD):",task.dueDate
+  );
+
+  if(value===null) return;
+
+  const date = value.trim();
+
+  if((date && !validDate(date)) ||
+    (!date && task.repeat!=="none")) {
+    alert("Муҳлати нодуруст!");
+    return;
+  }
+
+  changeTasks(()=>{
+    task.dueDate = date;
+
+    if(date) {
+      task.repeatAnchorDay = parseDate(date).getDate();
+    }
+  });
+}
+
+function editReminder(task) {
+  const value = prompt(
+    "Ёдраскунӣ (YYYY-MM-DDTHH:MM).\n"+
+    "Барои нест кардан холӣ монед:",
+    task.reminderAt
+  );
+
+  if(value===null) return;
+
+  if(!validReminder(value.trim())) {
+    alert("Сана ё вақт нодуруст аст.");
+    return;
+  }
+
+  if(changeTasks(()=>{
+    task.reminderAt = value.trim();
+    task.notified = false;
+  })) checkReminders();
+}
+
+/* РӮЙХАТИ ЗЕРВАЗИФАҲО ВА МАРҲИЛАҲО */
+
+function renderChecklist(list,commit,placeholder) {
+  const box = el("div");
+
+  list.forEach((item,index)=>{
+    const row = el("div","check-row");
+    const check = el("input");
+
+    check.type = "checkbox";
+    check.checked = item.done;
+    check.setAttribute("aria-label",item.name);
+
+    check.onchange = ()=>{
+      const checked = check.checked;
+      commit(()=>item.done=checked);
+    };
+
+    row.append(
+      check,
+
+      el("span",item.done?"done":"",item.name),
+
+      btn("✏️","",()=>{
+        const name = prompt("Номи нав:",item.name);
+
+        if(name!==null && name.trim()) {
+          commit(()=>item.name=name.trim());
+        }
+      }),
+
+      btn("✕","danger",()=>{
+        if(confirm("Ин бандро нест мекунед?")) {
+          commit(()=>list.splice(index,1));
+        }
+      })
+    );
+
+    box.appendChild(row);
+  });
+
+  const form = el("form","inline-form");
+  const input = el("input");
+
+  input.placeholder = placeholder;
+  input.required = true;
+
+  const add = el("button","primary","+");
+  add.type = "submit";
+
+  form.onsubmit = event=>{
+    event.preventDefault();
+
+    const name = input.value.trim();
+    if(!name) return;
+
+    commit(()=>list.push({name,done:false}));
+  };
+
+  form.append(input,add);
+  box.appendChild(form);
+
+  return box;
+}
+
+function renderSubtasks(task) {
+  const box = el("div","subtasks");
+  const progress = checkProgress(task.subtasks);
+
+  box.append(
+    el("strong","","📋 Зервазифаҳо — "+
+      progress.percent+"%"),
+    bar(progress.percent),
+    el("p","muted",progress.completed+
+      " аз "+progress.total+" иҷро шудааст."),
+    renderChecklist(
+      task.subtasks,
+      changeTasks,
+      "Зервазифаи нав..."
+    )
+  );
+
+  if(progress.total &&
+     progress.completed===progress.total) {
+
+    box.appendChild(
+      el("p","description success-text",
+        "✓ Ҳамаи зервазифаҳо иҷро шуданд!")
+    );
+
+    if(!task.done) {
+      box.appendChild(
+        btn("✓ Анҷом додани вазифаи асосӣ",
+          "primary",()=>toggleTask(task))
+      );
+    }
+  }
+
+  return box;
+}
+
+/* ФИЛТР ВА НАМОИШИ ВАЗИФАҲО */
+
+function setFilter(value) {
+  currentFilter = value;
+
+  ["all","active","done"].forEach(key=>{
+    $(key+"Btn").classList.toggle(
+      "active",key===value
+    );
+  });
+
+  showTasks();
+}
+
+function showTasks() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const priority = $("priorityFilter").value;
+  const repeat = $("repeatFilter").value;
+
+  const filtered = tasks.filter(t=>
+    (
+      t.name.toLowerCase().includes(search) ||
+      t.subtasks.some(s=>s.name.toLowerCase().includes(search))
+    ) &&
+    (
+      currentFilter==="all" ||
+      (currentFilter==="active" && !t.done) ||
+      (currentFilter==="done" && t.done)
+    ) &&
+    (category==="all" || t.category===category) &&
+    (priority==="all" || t.priority===priority) &&
+    (
+      repeat==="all" ||
+      t.repeat===repeat ||
+      (repeat==="recurring" && t.repeat!=="none")
+    )
+  );
+
+  filtered.sort((a,b)=>
+    priorities.indexOf(a.priority)-
+    priorities.indexOf(b.priority) ||
+    (a.dueDate||"9999-12-31").localeCompare(
+      b.dueDate||"9999-12-31"
+    )
+  );
+
+  $("taskList").innerHTML = "";
+  $("empty").hidden = filtered.length>0;
+
+  filtered.forEach(task=>{
+    const li = el("li");
+
+    const name = el("strong",task.done?"done":"",task.name);
+
+    name.style.cursor = "pointer";
+    name.tabIndex = 0;
+    name.setAttribute("role","button");
+    name.setAttribute("aria-pressed",task.done);
+    name.onclick = ()=>toggleTask(task);
+
+    name.onkeydown = event=>{
+      if(event.key==="Enter" || event.key===" ") {
+        event.preventDefault();
+        toggleTask(task);
+      }
+    };
+
+    li.append(
+      name,
+      el("br"),
+      el("span","badge category",categories[task.category]),
+      el("span","badge "+task.priority,
+        priorityLabels[task.priority])
+    );
+
+    if(task.repeat!=="none") {
+      li.appendChild(
+        el("span","badge repeat",
+          "🔁 "+repeatTypes[task.repeat])
+      );
+    }
+
+    const date = el(
+      "p","muted","Муҳлат: "+formatDate(task.dueDate)
+    );
+
+    if(!task.done && task.dueDate &&
+      task.dueDate<getToday()) {
+      date.classList.add("overdue");
+      date.textContent += " — Муҳлат гузаштааст!";
+
+    } else if(!task.done && task.dueDate===getToday()) {
+      date.classList.add("today");
+      date.textContent += " — Имрӯз!";
+    }
+
+    li.append(
+      date,
+      el("p","muted",
+        "Ёдраскунӣ: "+formatReminder(task.reminderAt))
+    );
+
+    if(task.nextGenerated) {
+      li.appendChild(
+        el("p","success-text",
+          "✓ Нусхаи навбатӣ сохта шудааст.")
+      );
+
+    } else if(task.repeat!=="none") {
+      li.appendChild(
+        el("p","muted","Навбатӣ: "+
+          formatDate(getNextDate(
+            task.dueDate,task.repeat,task.repeatAnchorDay
+          )))
+      );
+    }
+
+    const actions = el("div","actions");
+
+    if(!task.done) {
+      actions.appendChild(
+        btn("🍅 Тамаркуз","green",()=>focusOnTask(task))
+      );
+    }
+
+    actions.append(
+      btn("Таҳрир","edit",()=>editTask(task)),
+      btn("Муҳлат","blue",()=>editDueDate(task)),
+      btn("Ёдраскунӣ","blue",()=>editReminder(task)),
+      btn("🔁 Такрор","purple",()=>editRepeat(task)),
+
+      btn("Нест кардан","danger",()=>{
+        if(confirm(
+          "Вазифаро нест мекунед? "+
+          "Нусхаҳои дигари такрорӣ нигоҳ дошта мешаванд."
+        )) {
+          changeTasks(()=>{
+            tasks = tasks.filter(t=>t.id!==task.id);
+            expandedTasks.delete(task.id);
+          });
+        }
+      })
+    );
+
+    li.appendChild(actions);
+
+    const p = checkProgress(task.subtasks);
+    const expanded = expandedTasks.has(task.id);
+
+    const toggle = btn(
+      (expanded?"▾ ":"▸ ")+"Зервазифаҳо ("+
+      p.completed+"/"+p.total+") — "+p.percent+"%",
+      "",()=>{
+        if(expandedTasks.has(task.id)) {
+          expandedTasks.delete(task.id);
+        } else {
+          expandedTasks.add(task.id);
+        }
+
+        showTasks();
+      }
+    );
+
+    toggle.setAttribute("aria-expanded",expanded);
+
+    li.appendChild(toggle);
+
+    if(expanded) li.appendChild(renderSubtasks(task));
+
+    $("taskList").appendChild(li);
+  });
+
+  updateStats();
+}
+
+/* ОМОРИ ВАЗИФАҲО */
+
+function updateStats() {
+  const total = tasks.length;
+  const done = tasks.filter(t=>t.done).length;
+  const value = percent(done,total);
+  const today = getToday();
+
+  $("total").textContent = total;
+  $("completed").textContent = done;
+  $("remaining").textContent = total-done;
+
+  $("progressPercent").textContent = value+"%";
+  setRing("progressCircle",value);
+
+  $("progressDescription").textContent =
+    done+" аз "+total+" вазифа иҷро шудааст.";
+
+  $("todayCount").textContent = tasks.filter(t=>
+    !t.done && t.dueDate===today).length;
+
+  $("overdueCount").textContent = tasks.filter(t=>
+    !t.done && t.dueDate && t.dueDate<today).length;
+
+  $("highCount").textContent = tasks.filter(t=>
+    !t.done && t.priority==="high").length;
+
+  $("repeatCount").textContent = tasks.filter(t=>
+    !t.done && t.repeat!=="none").length;
+
+  $("analyticsMessage").textContent =
+    !total
+      ? "🚀 Вазифаи аввалини худро илова кунед!"
+      : done===total
+        ? "🏆 Ҳамаи вазифаҳо иҷро шуданд!"
+        : value>=50
+          ? "💪 Пешрафти хуб! Идома диҳед."
+          : "🎯 Аз вазифаи муҳимтарин оғоз кунед.";
+
+  $("categoryChart").innerHTML = "";
+
+  Object.keys(categories).forEach(key=>{
+    const group = tasks.filter(t=>t.category===key);
+    const completed = group.filter(t=>t.done).length;
+
+    const row = el("div","category-row");
+    const heading = el("div","between muted");
+
+    heading.append(
+      el("span","",categories[key]),
+      el("span","",completed+" / "+group.length)
+    );
+
+    row.append(
+      heading,
+      bar(percent(completed,group.length))
+    );
+
+    $("categoryChart").appendChild(row);
+  });
+}
+
+/* ======================================
+   ҚАДАМИ 21: GOAL TRACKER
+====================================== */
+
+/* СОХТОРИ ҲАДАФ */
+
+function normalizeGoal(goal) {
+  if(!goal ||
+    typeof goal.name!=="string" ||
+    !goal.name.trim() ||
+    !validDate(goal.createdDate) ||
+    !Array.isArray(goal.milestones)) {
+    throw new Error("Маълумоти ҳадаф нодуруст аст.");
+  }
+
+  if(goal.deadline && !validDate(goal.deadline)) {
+    throw new Error("Муҳлати ҳадаф нодуруст аст.");
+  }
+
+  if(!goal.milestones.every(item=>
+    item && typeof item.name==="string" &&
+    item.name.trim() &&
+    typeof item.done==="boolean"
+  )) {
+    throw new Error("Марҳилаҳои ҳадаф нодуруст мебошанд.");
+  }
+
+  const milestones = normalizeChecks(goal.milestones);
+
+  const completed = milestones.length
+    ? milestones.every(item=>item.done)
+    : goal.done===true;
+
+  return {
+    id:typeof goal.id==="string" && goal.id
+      ? goal.id : makeId(),
+
+    name:goal.name.trim(),
+
+    description:typeof goal.description==="string"
+      ? goal.description : "",
+
+    category:normalizeCategory(goal.category),
+    priority:normalizePriority(goal.priority),
+
+    type:Object.keys(goalTypes).includes(goal.type)
+      ? goal.type : "short",
+
+    createdDate:goal.createdDate,
+    deadline:goal.deadline||"",
+    milestones,
+
+    done:completed,
+
+    completedDate:completed
+      ? (
+        validDate(goal.completedDate)
+          ? goal.completedDate : getToday()
+      )
+      : ""
+  };
+}
+
+function normalizeGoals(data) {
+  if(!Array.isArray(data)) {
+    throw new Error("Рӯйхати ҳадафҳо нодуруст аст.");
+  }
+
+  return uniqueIds(data.map(normalizeGoal));
+}
+
+let goals = load("wolfGoals",[],normalizeGoals);
+
+const expandedGoals = new Set();
+
+/* ҲИСОБИ ПЕШРАФТИ ҲАДАФ */
+
+function goalProgress(goal) {
+  if(!goal.milestones.length) {
+    return goal.done ? 100 : 0;
+  }
+
+  return checkProgress(goal.milestones).percent;
+}
+
+function isGoalOverdue(goal) {
+  return !goal.done &&
+    Boolean(goal.deadline) &&
+    goal.deadline<getToday();
+}
+
+function syncGoalCompletion(goal) {
+  const done = goal.milestones.length
+    ? goal.milestones.every(item=>item.done)
+    : goal.done;
+
+  goal.done = done;
+
+  if(done) {
+    if(!goal.completedDate) {
+      goal.completedDate = getToday();
+    }
+  } else {
+    goal.completedDate = "";
+  }
+}
+
+/* ЗАХИРАИ ҲАДАФҲО */
+
+function changeGoals(action,message) {
+  const previous = clone(goals);
+
+  action();
+
+  goals.forEach(syncGoalCompletion);
+
+  if(!save("wolfGoals",goals)) {
+    goals = previous;
+    renderGoals();
+    renderCalendar();
+    return false;
+  }
+
+  $("goalStatus").textContent =
+    message||"✓ Пешрафти ҳадаф захира шуд.";
+
+  renderGoals();
+  renderCalendar();
+
+  return true;
+}
+
+/* ИЛОВАИ ҲАДАФ */
+
+function addGoal(event) {
+  event.preventDefault();
+
+  const name = $("goalName").value.trim();
+  const description = $("goalDescription").value.trim();
+  const deadline = $("goalDeadline").value;
+
+  if(!name) {
+    alert("Номи ҳадафро нависед!");
+    return;
+  }
+
+  if(deadline &&
+    (!validDate(deadline) || deadline<getToday())) {
+    alert("Муҳлати ҳадафи нав набояд гузашта бошад.");
+    return;
+  }
+
+  const milestones = $("goalMilestones").value
+    .split(/\r?\n/)
+    .map(line=>line.trim())
+    .filter(Boolean)
+    .map(name=>({name,done:false}));
+
+  const goal = {
+    id:makeId(),
+    name,
+    description,
+    category:$("goalCategory").value,
+    priority:$("goalPriority").value,
+    type:$("goalType").value,
+    createdDate:getToday(),
+    deadline,
+    milestones,
+    done:false,
+    completedDate:""
+  };
+
+  if(changeGoals(()=>{
+    goals.push(goal);
+    expandedGoals.add(goal.id);
+  },"✓ Ҳадафи нав сохта шуд: "+name)) {
+    $("goalForm").reset();
+  }
+}
+
+$("goalForm").addEventListener("submit",addGoal);
+
+/* ТАҲРИРИ ҲАДАФ */
+
+function editGoal(goal) {
+  const name = prompt("Номи нави ҳадаф:",goal.name);
+
+  if(name===null) return;
+
+  if(!name.trim() || name.trim().length>150) {
+    alert("Ном бояд аз 1 то 150 аломат бошад.");
+    return;
+  }
+
+  const description = prompt(
+    "Тавсифи ҳадаф:",goal.description
+  );
+
+  if(description===null) return;
+
+  if(description.length>2000) {
+    alert("Тавсиф аз ҳад зиёд дароз аст.");
+    return;
+  }
+
+  const category = askCategory(goal.category);
+  if(category===null) return;
+
+  const priority = askPriority(goal.priority);
+  if(priority===null) return;
+
+  const type = prompt(
+    "1 - Кӯтоҳмуддат\n2 - Дарозмуддат",
+    goal.type==="short"?"1":"2"
+  );
+
+  if(type===null) return;
+
+  if(!/^[12]$/.test(type.trim())) {
+    alert("Навъи ҳадаф нодуруст аст.");
+    return;
+  }
+
+  const deadline = prompt(
+    "Муҳлат (YYYY-MM-DD).\n"+
+    "Барои нест кардани муҳлат холӣ монед:",
+    goal.deadline
+  );
+
+  if(deadline===null) return;
+
+  if(deadline.trim() && !validDate(deadline.trim())) {
+    alert("Сана нодуруст аст.");
+    return;
+  }
+
+  changeGoals(()=>{
+    goal.name = name.trim();
+    goal.description = description.trim();
+    goal.category = category;
+    goal.priority = priority;
+    goal.type = type.trim()==="1"?"short":"long";
+    goal.deadline = deadline.trim();
+  },"✓ Ҳадаф таҳрир шуд.");
+}
+
+/* АНҶОМ ДОДАНИ ҲАДАФ */
+
+function toggleGoal(goal) {
+  if(!goal.done) {
+
+    if(goal.milestones.length &&
+      !goal.milestones.every(item=>item.done)) {
+
+      alert(
+        "Аввал ҳамаи марҳилаҳои ҳадафро анҷом диҳед."
+      );
+
+      return;
+    }
+
+    changeGoals(()=>{
+      goal.done = true;
+      goal.completedDate = getToday();
+    },"🏆 Ҳадаф бомуваффақият иҷро шуд!");
+
+  } else {
+
+    if(!confirm("Ҳадафи анҷомёфтаро боз мекунед?")) {
+      return;
+    }
+
+    changeGoals(()=>{
+      goal.done = false;
+      goal.completedDate = "";
+
+      if(goal.milestones.length) {
+        goal.milestones[
+          goal.milestones.length-1
+        ].done = false;
+      }
+
+    },"Ҳадаф ба ҳолати дар ҷараён баргашт.");
+  }
+}
+
+/* НЕСТ КАРДАНИ ҲАДАФ */
+
+function deleteGoal(goal) {
+  if(!confirm(
+    "Ҳадафи «"+goal.name+"» ва тамоми "+
+    "марҳилаҳои онро нест мекунед?"
+  )) return;
+
+  if(changeGoals(()=>{
+    goals = goals.filter(g=>g.id!==goal.id);
+  },"Ҳадаф нест карда шуд.")) {
+    expandedGoals.delete(goal.id);
+  }
+}
+
+/* ОМОРИ ҲАДАФҲО */
+
+function updateGoalStats() {
+  const total = goals.length;
+  const done = goals.filter(g=>g.done).length;
+
+  const average = total
+    ? Math.round(
+        goals.reduce((sum,g)=>sum+goalProgress(g),0)/total
+      )
+    : 0;
+
+  $("goalTotal").textContent = total;
+  $("goalActive").textContent = total-done;
+  $("goalDone").textContent = done;
+
+  $("goalOverdue").textContent =
+    goals.filter(isGoalOverdue).length;
+
+  $("goalPercent").textContent = average+"%";
+
+  setRing("goalRing",average);
+
+  $("goalProgressText").textContent =
+    total===0
+      ? "Аввалин ҳадафи худро созед!"
+      : done===total
+        ? "🏆 Ҳамаи ҳадафҳо анҷом ёфтанд!"
+        : "Пешрафти миёнаи "+total+" ҳадаф";
+}
+
+/* НАМОИШИ ҲАДАФҲО */
+
+function renderGoals() {
+  updateGoalStats();
+
+  const search = $("goalSearch").value.trim().toLowerCase();
+  const filter = $("goalFilter").value;
+  const type = $("goalTypeFilter").value;
+
+  const filtered = goals.filter(goal=>{
+    const matchesSearch =
+      goal.name.toLowerCase().includes(search) ||
+      goal.description.toLowerCase().includes(search) ||
+      goal.milestones.some(item=>
+        item.name.toLowerCase().includes(search)
+      );
+
+    const matchesFilter =
+      filter==="all" ||
+      (filter==="active" && !goal.done) ||
+      (filter==="done" && goal.done) ||
+      (filter==="overdue" && isGoalOverdue(goal));
+
+    return matchesSearch &&
+      matchesFilter &&
+      (type==="all" || goal.type===type);
+  });
+
+  filtered.sort((a,b)=>
+    Number(a.done)-Number(b.done) ||
+    priorities.indexOf(a.priority)-
+    priorities.indexOf(b.priority) ||
+    (a.deadline||"9999-12-31").localeCompare(
+      b.deadline||"9999-12-31"
+    )
+  );
+
+  $("goalList").innerHTML = "";
+  $("goalEmpty").hidden = filtered.length>0;
+
+  $("goalEmpty").textContent =
+    goals.length
+      ? "Ҳадафи мувофиқ ёфт нашуд."
+      : "Аввалин ҳадафи худро илова кунед.";
+
+  filtered.forEach(goal=>{
+    const value = goalProgress(goal);
+    const overdue = isGoalOverdue(goal);
+    const p = checkProgress(goal.milestones);
+
+    const card = el(
+      "div",
+      "goal-card"+
+      (goal.done?" finished":overdue?" late":"")
+    );
+
+    card.appendChild(
+      el("h3","goal-title",
+        (goal.done?"🏆 ":"🎯 ")+goal.name)
+    );
+
+    const statusClass = goal.done
+      ? " finished-status"
+      : overdue ? " late-status" : "";
+
+    const statusLabel = goal.done
+      ? "✓ Анҷомёфта"
+      : overdue
+        ? "Муҳлат гузаштааст"
+        : "Дар ҷараён";
+
+    card.append(
+      el("span","badge goal-status"+statusClass,statusLabel),
+      el("span","badge category",categories[goal.category]),
+      el("span","badge "+goal.priority,
+        priorityLabels[goal.priority]),
+      el("span","badge repeat",goalTypes[goal.type])
+    );
+
+    if(goal.description) {
+      card.appendChild(
+        el("p","goal-description",goal.description)
+      );
+    }
+
+    card.appendChild(
+      el("p","muted",
+        "Санаи оғоз: "+formatDate(goal.createdDate))
+    );
+
+    const deadline = el(
+      "p","muted","Муҳлат: "+formatDate(goal.deadline)
+    );
+
+    if(overdue) {
+      deadline.classList.add("overdue");
+
+      deadline.textContent += " — "+
+        dayDifference(goal.deadline,getToday())+
+        " рӯз гузаштааст.";
+
+    } else if(!goal.done && goal.deadline) {
+
+      const remaining = dayDifference(
+        getToday(),goal.deadline
+      );
+
+      if(remaining===0) {
+        deadline.classList.add("today");
+        deadline.textContent += " — Имрӯз!";
+      } else {
+        deadline.textContent += " — "+
+          remaining+" рӯз боқӣ мондааст.";
+      }
+    }
+
+    card.appendChild(deadline);
+
+    const progress = el("div","goal-progress");
+    const info = el("div","goal-progress-info");
+
+    info.append(
+      el("strong","",value+"%"),
+      el("p","muted",
+        p.completed+" аз "+p.total+
+        " марҳила иҷро шудааст."),
+      bar(value)
+    );
+
+    progress.append(makeRing(value),info);
+    card.appendChild(progress);
+
+    if(goal.done) {
+      card.appendChild(
+        el("p","goal-completed",
+          "🏆 Анҷом ёфт: "+
+          formatDate(goal.completedDate))
+      );
+    }
+
+    const actions = el("div","actions");
+    const expanded = expandedGoals.has(goal.id);
+
+    const expandButton = btn(
+      expanded?"▾ Марҳилаҳо":"📋 Марҳилаҳо",
+      "blue",()=>{
+        if(expandedGoals.has(goal.id)) {
+          expandedGoals.delete(goal.id);
+        } else {
+          expandedGoals.add(goal.id);
+        }
+
+        renderGoals();
+      }
+    );
+
+    expandButton.setAttribute("aria-expanded",expanded);
+
+    actions.append(
+      expandButton,
+
+      btn("✏️ Таҳрир","edit",()=>editGoal(goal)),
+
+      btn(
+        goal.done?"↻ Боз кардан":"✓ Анҷом додан",
+        "green",()=>toggleGoal(goal)
+      ),
+
+      btn("Нест кардан","danger",()=>deleteGoal(goal))
+    );
+
+    card.appendChild(actions);
+
+    if(expanded) {
+      const box = el("div","goal-milestones");
+
+      box.appendChild(
+        el("h3","","📋 Марҳилаҳои ҳадаф")
+      );
+
+      box.appendChild(
+        renderChecklist(
+          goal.milestones,
+
+          action=>{
+            const wasDone = goal.done;
+
+            if(changeGoals(()=>{
+              action();
+
+              // Агар ҳамаи марҳилаҳо нест шаванд,
+              // ҳадаф барои анҷоми дастӣ омода мешавад.
+
+              if(!goal.milestones.length) {
+                goal.done = false;
+              }
+
+              syncGoalCompletion(goal);
+            })) {
+
+              if(!wasDone && goal.done) {
+                $("goalStatus").textContent =
+                  "🏆 Табрик! Ҳадаф иҷро шуд: "+goal.name;
+              }
+            }
+          },
+
+          "Марҳилаи нав..."
+        )
+      );
+
+      if(!goal.milestones.length) {
+        box.appendChild(
+          el("p","description",
+            "Марҳила илова кунед ё ҳадафро дастӣ анҷом диҳед.")
+        );
+      }
+
+      card.appendChild(box);
+    }
+
+    $("goalList").appendChild(card);
+  });
+}
+
+/* ======================================
+   HABIT TRACKER
+====================================== */
+
+const habitIcons = [
+  "🎯","📚","📖","💻","🏃",
+  "💧","🌅","🌙","💰","🌱"
+];
+
+function normalizeHabit(habit) {
+  if(!habit ||
+    typeof habit.name!=="string" ||
+    !habit.name.trim() ||
+    !validDate(habit.startDate) ||
+    !Array.isArray(habit.completedDates)) {
+    throw new Error("Маълумоти одат нодуруст аст.");
+  }
+
+  if(!habit.completedDates.every(date=>
+    validDate(date) && date>=habit.startDate
+  )) {
+    throw new Error("Санаҳои одат нодуруст мебошанд.");
+  }
+
+  return {
+    id:typeof habit.id==="string" && habit.id
+      ? habit.id : makeId(),
+
+    name:habit.name.trim(),
+
+    icon:habitIcons.includes(habit.icon)
+      ? habit.icon : "🎯",
+
+    startDate:habit.startDate,
+
+    completedDates:Array.from(
+      new Set(habit.completedDates)
+    ).sort()
+  };
+}
+
+function normalizeHabits(data) {
+  if(!Array.isArray(data)) {
+    throw new Error("Рӯйхати одатҳо нодуруст аст.");
+  }
+
+  return uniqueIds(data.map(normalizeHabit));
+}
+
+let habits = load("wolfHabits",[],normalizeHabits);
+
+const habitCalendarMonths = new Map();
+
+function changeHabits(action,message) {
+  const previous = clone(habits);
+
+  action();
+
+  if(!save("wolfHabits",habits)) {
+    habits = previous;
+    renderHabits();
+    return false;
+  }
+
+  $("habitStatus").textContent =
+    message||"✓ Маълумоти одатҳо захира шуд.";
+
+  renderHabits();
+  return true;
+}
+
+function addHabit(event) {
+  event.preventDefault();
+
+  const name = $("habitInput").value.trim();
+  const startDate = $("habitStart").value||getToday();
+
+  if(!name) return;
+
+  if(!validDate(startDate) || startDate>getToday()) {
+    alert("Санаи оғоз набояд аз имрӯз дертар бошад.");
+    return;
+  }
+
+  const habit = {
+    id:makeId(),
+    name,
+    icon:$("habitIcon").value,
+    startDate,
+    completedDates:[]
+  };
+
+  if(changeHabits(()=>{
+    habits.push(habit);
+  },"✓ Одати нав илова шуд.")) {
+    $("habitForm").reset();
+    $("habitStart").value = getToday();
+  }
+}
+
+$("habitForm").addEventListener("submit",addHabit);
+
+function isHabitDone(habit,date) {
+  return habit.completedDates.includes(date);
+}
+
+function toggleHabitDate(habit,date) {
+  if(!validDate(date) ||
+     date<habit.startDate ||
+     date>getToday()) return;
+
+  const wasDone = isHabitDone(habit,date);
+
+  changeHabits(()=>{
+    if(wasDone) {
+      habit.completedDates =
+        habit.completedDates.filter(d=>d!==date);
+    } else {
+      habit.completedDates.push(date);
+      habit.completedDates.sort();
+    }
+  },wasDone
+    ? "Қайди иҷро бекор шуд."
+    : "✓ Одат иҷро шуд: "+habit.name+
+      " — "+formatDate(date)
+  );
+}
+
+function currentStreak(habit) {
+  const dates = new Set(habit.completedDates);
+
+  let date = getToday();
+  let streak = 0;
+
+  if(date<habit.startDate) return 0;
+
+  if(!dates.has(date)) date = addDays(date,-1);
+
+  while(date>=habit.startDate && dates.has(date)) {
+    streak++;
+    date = addDays(date,-1);
+  }
+
+  return streak;
+}
+
+function bestStreak(habit) {
+  const dates = Array.from(
+    new Set(habit.completedDates)
+  ).filter(date=>
+    date>=habit.startDate && date<=getToday()
+  ).sort();
+
+  let best = 0;
+  let current = 0;
+  let previous = "";
+
+  dates.forEach(date=>{
+    current = previous &&
+      dayDifference(previous,date)===1
+      ? current+1 : 1;
+
+    best = Math.max(best,current);
+    previous = date;
+  });
+
+  return best;
+}
+
+function habitWeekStats(habit) {
+  let completed = 0;
+  let total = 0;
+
+  for(let i=6;i>=0;i--) {
+    const date = addDays(getToday(),-i);
+
+    if(date<habit.startDate) continue;
+
+    total++;
+
+    if(isHabitDone(habit,date)) completed++;
+  }
+
+  return {
+    completed,total,
+    percent:percent(completed,total)
+  };
+}
+
+function editHabit(habit) {
+  const name = prompt("Номи нави одат:",habit.name);
+
+  if(name===null || !name.trim()) return;
+
+  if(name.trim().length>150) {
+    alert("Номи одат аз ҳад зиёд дароз аст.");
+    return;
+  }
+
+  const icons = habitIcons.map((icon,index)=>
+    (index+1)+" - "+icon
+  ).join("\n");
+
+  const value = prompt(
+    "Нишонаи одат:\n"+icons,
+    String(habitIcons.indexOf(habit.icon)+1)
+  );
+
+  if(value===null) return;
+
+  const index = Number(value)-1;
+
+  if(!Number.isInteger(index) ||
+    index<0 || index>=habitIcons.length) {
+    alert("Рақами нодуруст!");
+    return;
+  }
+
+  changeHabits(()=>{
+    habit.name = name.trim();
+    habit.icon = habitIcons[index];
+  },"✓ Одат таҳрир шуд.");
+}
+
+function deleteHabit(habit) {
+  if(!confirm(
+    "Одат ва тамоми таърихи онро нест мекунед?"
+  )) return;
+
+  if(changeHabits(()=>{
+    habits = habits.filter(h=>h.id!==habit.id);
+  },"Одат нест карда шуд.")) {
+    habitCalendarMonths.delete(habit.id);
+  }
+}
+
+function renderHabitWeek(habit) {
+  const row = el("div","habit-week");
+
+  for(let i=6;i>=0;i--) {
+    const date = addDays(getToday(),-i);
+    const day = parseDate(date);
+
+    const cell = el("div","week-cell");
+
+    const done = isHabitDone(habit,date);
+    const allowed = date>=habit.startDate;
+
+    const node = btn(
+      !allowed?"—":done?"✓":String(day.getDate()),
+
+      "week-box"+
+      (done && allowed?" checked":"")+
+      (!done && allowed && date<getToday()?" missed":""),
+
+      ()=>toggleHabitDate(habit,date)
+    );
+
+    node.disabled = !allowed;
+
+    node.setAttribute("aria-label",
+      formatDate(date)+(done?" — Иҷрошуда":" — Иҷронашуда")
+    );
+
+    node.setAttribute("aria-pressed",done);
+
+    cell.append(
+      el("small","",weekdays[(day.getDay()+6)%7]),
+      node
+    );
+
+    row.appendChild(cell);
+  }
+
+  return row;
+}
+
+function renderHabitCalendar(habit) {
+  const box = el("div","habit-calendar");
+  const month = habitCalendarMonths.get(habit.id);
+
+  const heading = el("div","between");
+
+  heading.append(
+    btn("‹","",()=>{
+      habitCalendarMonths.set(
+        habit.id,
+        new Date(month.getFullYear(),month.getMonth()-1,1)
+      );
+      renderHabits();
+    }),
+
+    el("strong","",monthLabel(month)),
+
+    btn("›","",()=>{
+      habitCalendarMonths.set(
+        habit.id,
+        new Date(month.getFullYear(),month.getMonth()+1,1)
+      );
+      renderHabits();
+    })
+  );
+
+  box.appendChild(heading);
+
+  const grid = el("div","calendar-grid");
+
+  buildCalendar(grid,month,(date,day)=>{
+    const done = isHabitDone(habit,date);
+    const disabled =
+      date>getToday() || date<habit.startDate;
+
+    let cls = "day habit-day";
+
+    if(!disabled && done) cls += " checked";
+    else if(!disabled && date<getToday()) cls += " missed";
+
+    if(date===getToday()) cls += " current";
+
+    const node = btn(day,cls,()=>{
+      toggleHabitDate(habit,date);
+    });
+
+    node.disabled = disabled;
+
+    node.setAttribute("aria-label",formatDate(date));
+    node.setAttribute("aria-pressed",done);
+
+    return node;
+  });
+
+  box.append(
+    grid,
+
+    el("p","description",
+      "🟢 Иҷрошуда | 🔴 Иҷронашуда. "+
+      "Барои тағйир додани қайд рӯзро пахш кунед."
+    ),
+
+    btn("Имрӯз","primary",()=>{
+      habitCalendarMonths.set(habit.id,new Date());
+      renderHabits();
+    })
+  );
+
+  return box;
+}
+
+function updateHabitStats() {
+  const today = getToday();
+
+  const active = habits.filter(h=>h.startDate<=today);
+  const done = active.filter(h=>isHabitDone(h,today)).length;
+  const value = percent(done,active.length);
+
+  $("habitPercent").textContent = value+"%";
+  setRing("habitRing",value);
+
+  $("habitTodayCount").textContent =
+    done+" / "+active.length;
+
+  $("habitTotal").textContent = habits.length;
+
+  $("habitBestStreak").textContent = habits.reduce(
+    (best,h)=>Math.max(best,bestStreak(h)),0
+  );
+
+  let weekDone = 0;
+  let weekTotal = 0;
+  let allChecks = 0;
+
+  habits.forEach(habit=>{
+    const week = habitWeekStats(habit);
+
+    weekDone += week.completed;
+    weekTotal += week.total;
+
+    allChecks += habit.completedDates.filter(
+      date=>date<=today
+    ).length;
+  });
+
+  $("habitWeekPercent").textContent =
+    percent(weekDone,weekTotal)+"%";
+
+  $("habitAllChecks").textContent = allChecks;
+
+  $("habitMessage").textContent =
+    !active.length
+      ? "🌱 Аввалин одати худро созед!"
+      : done===active.length
+        ? "🏆 Ҳамаи одатҳои имрӯз иҷро шуданд!"
+        : "🔥 Ҳар рӯз як қадам ба пеш!";
+}
+
+function renderHabits() {
+  updateHabitStats();
+
+  const today = getToday();
+  const filter = $("habitFilter").value;
+
+  const filtered = habits.filter(habit=>
+    filter==="all" ||
+    (filter==="done" && isHabitDone(habit,today)) ||
+    (filter==="pending" &&
+      !isHabitDone(habit,today) &&
+      habit.startDate<=today)
+  );
+
+  $("habitList").innerHTML = "";
+  $("habitEmpty").hidden = filtered.length>0;
+
+  $("habitEmpty").textContent = habits.length
+    ? "Одати мувофиқ ёфт нашуд."
+    : "Аввалин одати худро илова кунед.";
+
+  filtered.forEach(habit=>{
+    const done = isHabitDone(habit,today);
+
+    const card = el(
+      "div","habit-card"+(done?" finished":"")
+    );
+
+    const heading = el("div","habit-title");
+    const check = el("input");
+
+    check.type = "checkbox";
+    check.checked = done;
+    check.disabled = today<habit.startDate;
+    check.setAttribute("aria-label",habit.name);
+
+    check.onchange = ()=>toggleHabitDate(habit,today);
+
+    heading.append(
+      check,
+      el("strong",done?"done":"",
+        habit.icon+" "+habit.name)
+    );
+
+    card.append(
+      heading,
+      el("p","muted","Оғоз: "+formatDate(habit.startDate))
+    );
+
+    const metrics = el("div","habit-metrics");
+    const week = habitWeekStats(habit);
+
+    [
+      ["🔥 "+currentStreak(habit),"Рӯзи пайдарпай"],
+      ["🏆 "+bestStreak(habit),"Рекорд"],
+      [week.percent+"%","7 рӯзи охир"]
+    ].forEach(([value,label])=>{
+      const metric = el("div","habit-metric");
+
+      metric.append(
+        el("strong","",value),
+        el("p","",label)
+      );
+
+      metrics.appendChild(metric);
+    });
+
+    card.append(
+      metrics,
+      bar(week.percent),
+
+      el("p","muted",
+        week.completed+" аз "+week.total+" рӯз"),
+
+      renderHabitWeek(habit)
+    );
+
+    const actions = el("div","actions");
+    const expanded = habitCalendarMonths.has(habit.id);
+
+    actions.append(
+      btn(expanded?"▾ Тақвим":"📅 Тақвим","blue",()=>{
+        if(habitCalendarMonths.has(habit.id)) {
+          habitCalendarMonths.delete(habit.id);
+        } else {
+          habitCalendarMonths.set(habit.id,new Date());
+        }
+
+        renderHabits();
+      }),
+
+      btn("Таҳрир","edit",()=>editHabit(habit)),
+      btn("Нест кардан","danger",()=>deleteHabit(habit))
+    );
+
+    card.appendChild(actions);
+
+    if(expanded) {
+      card.appendChild(renderHabitCalendar(habit));
+    }
+
+    $("habitList").appendChild(card);
+  });
+}
+
+/* ======================================
+   ТАҚВИМИ ВАЗИФАҲО ВА ҲАДАФҲО
+====================================== */
+
+function buildCalendar(container,date,createDay) {
+  container.innerHTML = "";
+
+  weekdays.forEach(day=>{
+    container.appendChild(el("div","weekday",day));
+  });
+
+  const year = date.getFullYear();
+  const month = date.getMonth();
+
+  const first = new Date(year,month,1);
+  const offset = (first.getDay()+6)%7;
+  const days = new Date(year,month+1,0).getDate();
+
+  for(let i=0;i<offset;i++) {
+    container.appendChild(el("div"));
+  }
+
+  for(let day=1;day<=days;day++) {
+    const value = dateString(new Date(year,month,day));
+
+    container.appendChild(createDay(value,day));
+  }
+}
+
+function renderCalendar() {
+  $("monthTitle").textContent = monthLabel(calendarDate);
+
+  buildCalendar($("calendarGrid"),calendarDate,
+    (date,day)=>{
+      const node = btn(day,"day",()=>{
+        selectedDate = date;
+        renderCalendar();
+      });
+
+      node.classList.toggle(
+        "selected",date===selectedDate
+      );
+
+      node.classList.toggle(
+        "current",date===getToday()
+      );
+
+      node.classList.toggle(
+        "marked",
+        tasks.some(t=>t.dueDate===date) ||
+        goals.some(g=>g.deadline===date)
+      );
+
+      node.setAttribute("aria-label",formatDate(date));
+
+      return node;
+    }
+  );
+
+  $("selectedDateTitle").textContent =
+    formatDate(selectedDate);
+
+  $("dayTasks").innerHTML = "";
+
+  const dailyTasks = tasks.filter(t=>
+    t.dueDate===selectedDate
+  );
+
+  const dailyGoals = goals.filter(g=>
+    g.deadline===selectedDate
+  );
+
+  $("calendarEmpty").hidden =
+    dailyTasks.length+dailyGoals.length>0;
+
+  dailyTasks.forEach(task=>{
+    const li = el("li");
+
+    li.append(
+      el("strong",task.done?"done":"",
+        "✓ "+task.name),
+
+      el("p","muted",categories[task.category]),
+      el("p","muted",priorityLabels[task.priority])
+    );
+
+    if(task.repeat!=="none") {
+      li.appendChild(
+        el("span","badge repeat",repeatTypes[task.repeat])
+      );
+    }
+
+    const p = checkProgress(task.subtasks);
+
+    if(p.total) {
+      li.appendChild(
+        el("p","muted","Зервазифаҳо: "+
+          p.completed+"/"+p.total+" — "+p.percent+"%")
+      );
+    }
+
+    $("dayTasks").appendChild(li);
+  });
+
+  dailyGoals.forEach(goal=>{
+    const li = el("li");
+
+    li.append(
+      el("strong",goal.done?"done":"",
+        "🎯 "+goal.name),
+
+      el("p","muted",categories[goal.category]),
+      el("p","muted",priorityLabels[goal.priority]),
+
+      el("p","success-text",
+        "Пешрафти ҳадаф: "+goalProgress(goal)+"%"),
+
+      bar(goalProgress(goal)),
+
+      btn("Кушодани ҳадафҳо","blue",()=>{
+        $("goalFilter").value = "all";
+        $("goalTypeFilter").value = "all";
+        $("goalSearch").value = goal.name;
+        expandedGoals.add(goal.id);
+        renderGoals();
+        $("goalsPanel").scrollIntoView();
+      })
+    );
+
+    $("dayTasks").appendChild(li);
+  });
+}
+
+function changeMonth(amount) {
+  calendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth()+amount,1
+  );
+
+  renderCalendar();
+}
+
+function goToday() {
+  calendarDate = new Date();
+  selectedDate = getToday();
+  renderCalendar();
+}
+
+/* ======================================
+   ОГОҲИНОМАҲО
+====================================== */
+
+function notify(title,message) {
+  if("Notification" in window &&
+     Notification.permission==="granted") {
+
+    try {
+      new Notification(title,{body:message});
+    } catch(error) {}
+  }
+}
+
+async function enableNotifications() {
+  if(!("Notification" in window)) {
+    $("noticeStatus").textContent =
+      "Браузер огоҳиномаҳоро дастгирӣ намекунад.";
+    return;
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+
+    $("noticeStatus").textContent =
+      permission==="granted"
+      ? "✓ Огоҳиномаҳо фаъол шуданд."
+      : "Иҷозати огоҳинома дода нашуд.";
+
+    checkReminders();
+
+  } catch(error) {
+    $("noticeStatus").textContent =
+      "Огоҳиномаҳо дар ин муҳит дастрас нестанд.";
+  }
+}
+
+function checkReminders() {
+  if(blocked.has("wolfTasks")) return;
+
+  const due = tasks.filter(t=>
+    !t.done && !t.notified && t.reminderAt &&
+    new Date(t.reminderAt).getTime()<=Date.now()
+  );
+
+  if(!due.length) return;
+
+  due.forEach(t=>t.notified=true);
+
+  if(!save("wolfTasks",tasks)) {
+    due.forEach(t=>t.notified=false);
+    return;
+  }
+
+  $("noticeStatus").textContent =
+    "Вақти иҷро расид: "+due.map(t=>t.name).join(" • ");
+
+  due.forEach(t=>notify(
+    "WOLF Tasks","Вақти иҷро расид: "+t.name
+  ));
+}
+
+/* ======================================
+   POMODORO
+====================================== */
+
+const timerDefaults = {
+  focus:25,short:5,long:15
+};
+
+const timerLabels = {
+  focus:"Вақти тамаркуз",
+  short:"Истироҳати кӯтоҳ",
+  long:"Истироҳати дароз"
+};
+
+function newPomodoroState() {
+  return {
+    mode:"focus",
+    durations:{...timerDefaults},
+    durationMs:1500000,
+    remainingMs:1500000,
+    running:false,
+    endAt:null,
+    taskId:"",
+    taskName:"",
+    cycle:0,
+    history:[]
+  };
+}
+
+function validMinutes(value) {
+  return Number.isInteger(value) &&
+    value>=1 && value<=180;
+}
+
+function validHistoryEntry(entry) {
+  return entry &&
+    typeof entry.id==="string" &&
+    typeof entry.taskId==="string" &&
+    typeof entry.taskName==="string" &&
+    validMinutes(entry.minutes) &&
+    Number.isFinite(entry.finishedAt) &&
+    entry.finishedAt>0 &&
+    entry.finishedAt<=8640000000000000;
+}
+
+function normalizePomodoro(data) {
+  if(!data || typeof data!=="object") {
+    throw new Error("Маълумоти таймер нодуруст аст.");
+  }
+
+  const result = newPomodoroState();
+
+  Object.keys(timerDefaults).forEach(key=>{
+    if(data.durations &&
+       validMinutes(data.durations[key])) {
+      result.durations[key] = data.durations[key];
+    }
+  });
+
+  if(Object.keys(timerLabels).includes(data.mode)) {
+    result.mode = data.mode;
+  }
+
+  result.durationMs =
+    result.durations[result.mode]*60000;
+
+  result.remainingMs =
+    Number.isFinite(data.remainingMs) &&
+    data.remainingMs>=0 &&
+    data.remainingMs<=result.durationMs
+      ? data.remainingMs : result.durationMs;
+
+  result.running =
+    data.running===true &&
+    Number.isFinite(data.endAt) &&
+    data.endAt>0 &&
+    data.endAt<=Date.now()+result.durationMs+1000;
+
+  result.endAt = result.running ? data.endAt : null;
+
+  result.taskId = typeof data.taskId==="string"
+    ? data.taskId : "";
+
+  result.taskName = typeof data.taskName==="string"
+    ? data.taskName : "";
+
+  result.cycle = Number.isInteger(data.cycle) &&
+    data.cycle>=0 && data.cycle<=4
+      ? data.cycle : 0;
+
+  const ids = new Set();
+
+  result.history = Array.isArray(data.history)
+    ? data.history.filter(validHistoryEntry)
+      .filter(entry=>{
+        if(ids.has(entry.id)) return false;
+        ids.add(entry.id);
+        return true;
+      })
+    : [];
+
+  return result;
+}
+
+let pomodoro = load(
+  "wolfPomodoro",newPomodoroState(),normalizePomodoro
+);
+
+let timerInterval = null;
+let audioContext = null;
+
+function timerStatus(message) {
+  $("timerStatus").textContent = message;
+}
+
+function remainingTime() {
+  return pomodoro.running
+    ? Math.min(
+        pomodoro.durationMs,
+        Math.max(0,pomodoro.endAt-Date.now())
+      )
+    : pomodoro.remainingMs;
+}
+
+function timerHasProgress() {
+  return pomodoro.running ||
+    pomodoro.remainingMs<pomodoro.durationMs;
+}
+
+function formatTimer(ms) {
+  const seconds = Math.ceil(Math.max(0,ms)/1000);
+
+  return String(Math.floor(seconds/60)).padStart(2,"0")+
+    ":"+String(seconds%60).padStart(2,"0");
+}
+
+function stopTimerInterval() {
+  if(timerInterval!==null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function prepareTimerMode(mode) {
+  pomodoro.mode = mode;
+  pomodoro.durationMs = pomodoro.durations[mode]*60000;
+  pomodoro.remainingMs = pomodoro.durationMs;
+  pomodoro.running = false;
+  pomodoro.endAt = null;
+}
+
+function changeTimer(action) {
+  const previous = clone(pomodoro);
+
+  action();
+
+  if(!save("wolfPomodoro",pomodoro)) {
+    pomodoro = previous;
+    renderTimer();
+    return false;
+  }
+
+  stopTimerInterval();
+
+  renderTimer();
+  renderPomodoroStats();
+  renderFocusTaskOptions();
+
+  if(pomodoro.running) {
+    timerInterval = setInterval(tickTimer,250);
+  }
+
+  return true;
+}
+
+function renderTimer() {
+  const remaining = remainingTime();
+
+  $("timerDisplay").textContent = formatTimer(remaining);
+  $("timerLabel").textContent = timerLabels[pomodoro.mode];
+
+  setRing("timerRing",
+    remaining/pomodoro.durationMs*100);
+
+  Object.keys(timerLabels).forEach(key=>{
+    const active = pomodoro.mode===key;
+
+    $(key+"Mode").classList.toggle("active",active);
+    $(key+"Mode").setAttribute("aria-pressed",active);
+  });
+
+  $("startTimerBtn").disabled =
+    pomodoro.running || blocked.has("wolfPomodoro");
+
+  $("pauseTimerBtn").disabled = !pomodoro.running;
+
+  $("startTimerBtn").textContent =
+    remaining<pomodoro.durationMs
+      ? "▶ Идома" : "▶ Оғоз";
+
+  $("focusTask").disabled = timerHasProgress();
+
+  if($("timerCycles").children.length!==4) {
+    $("timerCycles").innerHTML = "";
+
+    for(let i=0;i<4;i++) {
+      $("timerCycles").appendChild(el("div","dot"));
+    }
+  }
+
+  Array.from($("timerCycles").children)
+    .forEach((node,index)=>{
+      node.classList.toggle(
+        "filled",index<pomodoro.cycle
+      );
+    });
+
+  document.title = pomodoro.running
+    ? formatTimer(remaining)+" | WOLF Tasks"
+    : "WOLF Tasks";
+}
+
+function renderFocusTaskOptions() {
+  const select = $("focusTask");
+
+  select.innerHTML = "";
+  select.add(new Option("Бе вазифаи муайян",""));
+
+  tasks.filter(t=>!t.done).forEach(task=>{
+    select.add(new Option(task.name,task.id));
+  });
+
+  if(pomodoro.taskId &&
+    !Array.from(select.options).some(
+      option=>option.value===pomodoro.taskId
+    )) {
+
+    select.add(new Option(
+      (pomodoro.taskName||"Вазифа")+" (ғайрифаъол)",
+      pomodoro.taskId
+    ));
+  }
+
+  select.value = pomodoro.taskId;
+  select.disabled = timerHasProgress();
+}
+
+function selectFocusTask() {
+  if(timerHasProgress()) return;
+
+  const task = tasks.find(t=>
+    t.id===$("focusTask").value
+  );
+
+  changeTimer(()=>{
+    pomodoro.taskId = task ? task.id : "";
+    pomodoro.taskName = task ? task.name : "";
+  });
+}
+
+function focusOnTask(task) {
+  if(timerHasProgress() &&
+    !confirm("Давраи ҷориро қатъ мекунед?")) return;
+
+  if(changeTimer(()=>{
+    prepareTimerMode("focus");
+    pomodoro.taskId = task.id;
+    pomodoro.taskName = task.name;
+  })) {
+    timerStatus("Вазифаи интихобшуда: "+task.name);
+    $("pomodoro").scrollIntoView();
+  }
+}
+
+function setTimerMode(mode) {
+  if(mode===pomodoro.mode) return;
+
+  if(timerHasProgress() &&
+    !confirm("Давраи ҷориро қатъ мекунед?")) return;
+
+  if(changeTimer(()=>prepareTimerMode(mode))) {
+    timerStatus(timerLabels[mode]+" — омода!");
+  }
+}
+
+function prepareAudio() {
+  try {
+    const AudioClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if(!AudioClass) return;
+
+    if(!audioContext) audioContext = new AudioClass();
+
+    if(audioContext.state==="suspended") {
+      audioContext.resume().catch(()=>{});
+    }
+  } catch(error) {}
+}
+
+function playTimerSound() {
+  try {
+    if(!audioContext ||
+       audioContext.state!=="running") return;
+
+    [660,880,1040].forEach((frequency,index)=>{
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = audioContext.currentTime+index*.22;
+
+      osc.frequency.value = frequency;
+
+      gain.gain.setValueAtTime(.001,start);
+
+      gain.gain.exponentialRampToValueAtTime(
+        .12,start+.03
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        .001,start+.2
+      );
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.start(start);
+      osc.stop(start+.22);
+    });
+
+  } catch(error) {}
+}
+
+function startTimer() {
+  if(pomodoro.running) return;
+
+  prepareAudio();
+
+  if(changeTimer(()=>{
+    if(pomodoro.remainingMs<=0) {
+      pomodoro.remainingMs = pomodoro.durationMs;
+    }
+
+    if(pomodoro.mode==="focus" &&
+       pomodoro.remainingMs===pomodoro.durationMs) {
+
+      const task = tasks.find(t=>
+        t.id===pomodoro.taskId && !t.done
+      );
+
+      pomodoro.taskId = task ? task.id : "";
+      pomodoro.taskName = task ? task.name : "";
+
+      if(pomodoro.cycle>=4) pomodoro.cycle = 0;
+    }
+
+    pomodoro.endAt = Date.now()+pomodoro.remainingMs;
+    pomodoro.running = true;
+
+  })) {
+    timerStatus("▶ "+timerLabels[pomodoro.mode]+" оғоз шуд!");
+  }
+}
+
+function pauseTimer() {
+  if(!pomodoro.running) return;
+
+  const remaining = remainingTime();
+
+  if(remaining<=0) {
+    finishTimer();
+    return;
+  }
+
+  if(changeTimer(()=>{
+    pomodoro.remainingMs = remaining;
+    pomodoro.running = false;
+    pomodoro.endAt = null;
+  })) timerStatus("⏸ Таймер боздошта шуд.");
+}
+
+function resetTimer() {
+  if(timerHasProgress() &&
+    !confirm("Таймерро аз нав омода мекунед?")) return;
+
+  if(changeTimer(()=>prepareTimerMode(pomodoro.mode))) {
+    timerStatus("↻ Таймер аз нав омода шуд.");
+  }
+}
+
+function tickTimer() {
+  if(pomodoro.running && remainingTime()<=0) {
+    finishTimer();
+  } else {
+    renderTimer();
+  }
+}
+
+function finishTimer() {
+  if(!pomodoro.running) return;
+
+  stopTimerInterval();
+
+  let message = "";
+
+  const success = changeTimer(()=>{
+    if(pomodoro.mode==="focus") {
+
+      pomodoro.history.push({
+        id:makeId(),
+        taskId:pomodoro.taskId,
+        taskName:pomodoro.taskName||"Тамаркузи умумӣ",
+        minutes:pomodoro.durationMs/60000,
+        finishedAt:Math.min(Date.now(),pomodoro.endAt)
+      });
+
+      pomodoro.cycle = Math.min(4,pomodoro.cycle+1);
+
+      const long = pomodoro.cycle>=4;
+
+      prepareTimerMode(long?"long":"short");
+
+      message = long
+        ? "🏆 Чор давра анҷом ёфт! Истироҳати дароз."
+        : "✓ Тамаркуз анҷом ёфт! Истироҳати кӯтоҳ.";
+
+    } else {
+
+      if(pomodoro.mode==="long") pomodoro.cycle = 0;
+
+      prepareTimerMode("focus");
+      message = "✓ Истироҳат анҷом ёфт!";
+    }
+  });
+
+  if(success) {
+    timerStatus(message);
+    playTimerSound();
+    notify("WOLF Tasks — Pomodoro",message);
+  } else {
+    timerStatus(
+      "Давра анҷом ёфт, аммо омор захира нашуд. "+
+      "Фазои нигоҳдориро санҷед."
+    );
+  }
+}
+
+function renderPomodoroStats() {
+  const history = pomodoro.history;
+
+  const today = history.filter(entry=>
+    dateString(new Date(entry.finishedAt))===getToday()
+  );
+
+  $("pomodoroCount").textContent = history.length;
+
+  $("focusMinutes").textContent =
+    history.reduce((sum,e)=>sum+e.minutes,0);
+
+  $("todayPomodoros").textContent = today.length;
+
+  $("todayFocusMinutes").textContent =
+    today.reduce((sum,e)=>sum+e.minutes,0);
+
+  $("focusHistory").innerHTML = "";
+  $("historyEmpty").hidden = history.length>0;
+
+  history.slice().reverse().slice(0,10).forEach(entry=>{
+    const li = el("li");
+
+    li.append(
+      el("strong","","🍅 "+entry.taskName),
+      el("p","muted",entry.minutes+" дақиқа"),
+      el("p","muted",formatTimestamp(entry.finishedAt))
+    );
+
+    $("focusHistory").appendChild(li);
+  });
+}
+
+function renderTimerDurations() {
+  $("focusDuration").value = pomodoro.durations.focus;
+  $("shortDuration").value = pomodoro.durations.short;
+  $("longDuration").value = pomodoro.durations.long;
+}
+
+function applyTimerDurations(durations) {
+  if(!Object.keys(timerDefaults).every(
+    key=>validMinutes(durations[key])
+  )) {
+    alert("Вақт бояд аз 1 то 180 дақиқа бошад.");
+    return;
+  }
+
+  if(timerHasProgress() &&
+    !confirm("Давраи ҷориро қатъ мекунед?")) {
+    renderTimerDurations();
+    return;
+  }
+
+  if(changeTimer(()=>{
+    pomodoro.durations = {...durations};
+    prepareTimerMode(pomodoro.mode);
+  })) {
+    timerStatus("✓ Танзимоти таймер захира шуд.");
+  }
+
+  renderTimerDurations();
+}
+
+function saveTimerDurations() {
+  applyTimerDurations({
+    focus:Number($("focusDuration").value),
+    short:Number($("shortDuration").value),
+    long:Number($("longDuration").value)
+  });
+}
+
+function clearFocusHistory() {
+  if(!confirm("Тамоми таърихи тамаркузро нест мекунед?")) {
+    return;
+  }
+
+  changeTimer(()=>{
+    pomodoro.history = [];
+    pomodoro.cycle = 0;
+  });
+}
+
+/* ======================================
+   НУСХАИ ЭҲТИЁТӢ — ВЕРСИЯИ 6
+====================================== */
+
+function exportTasks() {
+  if(blocked.size &&
+    !confirm(
+      "Баъзе маълумоти пешина хонда нашуд. "+
+      "Нусха метавонад нопурра бошад. Идома медиҳед?"
+    )) return;
+
+  try {
+    const backup = {
+      app:"WOLF Tasks",
+      version:6,
+      exportedAt:new Date().toISOString(),
+
+      tasks,
+      habits,
+      goals,
+      settings,
+
+      pomodoro:{
+        durations:pomodoro.durations,
+        cycle:pomodoro.cycle,
+        history:pomodoro.history
+      }
+    };
+
+    const blob = new Blob(
+      [JSON.stringify(backup,null,2)],
+      {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = el("a");
+
+    link.href = url;
+    link.download = "WOLF-Tasks-"+getToday()+".json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    $("backupStatus").textContent =
+      "Дархости захира фиристода шуд. "+
+      "Файлро дар боргириҳо санҷед.";
+
+  } catch(error) {
+    $("backupStatus").textContent =
+      "Хатогӣ ҳангоми сохтани нусха.";
+  }
+}
+
+function validateImportedTask(task) {
+  if(!task ||
+    typeof task.name!=="string" ||
+    !task.name.trim() ||
+    typeof task.done!=="boolean") return false;
+
+  if(task.dueDate!==undefined &&
+     task.dueDate!=="" &&
+     !validDate(task.dueDate)) return false;
+
+  if(task.reminderAt!==undefined &&
+     !validReminder(task.reminderAt)) return false;
+
+  if(task.repeat!==undefined &&
+    !Object.keys(repeatTypes).includes(task.repeat)) {
+    return false;
+  }
+
+  if(task.repeat &&
+     task.repeat!=="none" &&
+     !validDate(task.dueDate)) return false;
+
+  if(task.subtasks!==undefined) {
+    if(!Array.isArray(task.subtasks) ||
+      !task.subtasks.every(s=>
+        s && typeof s.name==="string" &&
+        s.name.trim() &&
+        typeof s.done==="boolean"
+      )) return false;
+  }
+
+  return true;
+}
+
+function validateImportedPomodoro(data) {
+  return data &&
+    data.durations &&
+    Object.keys(timerDefaults).every(key=>
+      validMinutes(data.durations[key])
+    ) &&
+    Array.isArray(data.history) &&
+    data.history.every(validHistoryEntry) &&
+    new Set(data.history.map(e=>e.id)).size===
+      data.history.length &&
+    Number.isInteger(data.cycle) &&
+    data.cycle>=0 && data.cycle<=4;
+}
+
+async function importTasks(event) {
+  const input = event.target;
+  const file = input.files[0];
+
+  if(!file) return;
+
+  try {
+    if(file.size>5*1024*1024) {
+      throw new Error("Файл аз 5 МБ зиёд аст.");
+    }
+
+    const data = JSON.parse(await file.text());
+
+    let source;
+
+    if(Array.isArray(data)) {
+      source = {tasks:data};
+
+    } else if(data &&
+      data.app==="WOLF Tasks" &&
+      Array.isArray(data.tasks)) {
+      source = data;
+
+    } else {
+      throw new Error("Сохтори файл нодуруст аст.");
+    }
+
+    if(!source.tasks.every(validateImportedTask)) {
+      throw new Error("Маълумоти вазифаҳо нодуруст аст.");
+    }
+
+    const updates = {
+      wolfTasks:normalizeTasks(source.tasks)
+    };
+
+    if(source.goals!==undefined) {
+      updates.wolfGoals = normalizeGoals(source.goals);
+    }
+
+    if(source.habits!==undefined) {
+      updates.wolfHabits = normalizeHabits(source.habits);
+    }
+
+    if(source.settings!==undefined) {
+      if(!source.settings ||
+        !["dark","light","auto"].includes(source.settings.theme) ||
+        !Object.keys(palettes).includes(source.settings.accent)) {
+
+        throw new Error("Танзимоти намуд нодуруст аст.");
+      }
+
+      updates.wolfSettings =
+        normalizeSettings(source.settings);
+    }
+
+    if(source.pomodoro!==undefined) {
+      if(!validateImportedPomodoro(source.pomodoro)) {
+        throw new Error("Маълумоти Pomodoro нодуруст аст.");
+      }
+
+      updates.wolfPomodoro = normalizePomodoro({
+        ...source.pomodoro,
+        mode:"focus",
+        running:false,
+        endAt:null
+      });
+    }
+
+    let message =
+      "Вазифаҳо: "+updates.wolfTasks.length+"\n";
+
+    message += updates.wolfGoals!==undefined
+      ? "Ҳадафҳо: "+updates.wolfGoals.length+"\n"
+      : "Ҳадафҳои ҳозира нигоҳ дошта мешаванд.\n";
+
+    message += updates.wolfHabits!==undefined
+      ? "Одатҳо: "+updates.wolfHabits.length+"\n"
+      : "Одатҳои ҳозира нигоҳ дошта мешаванд.\n";
+
+    message += updates.wolfPomodoro!==undefined
+      ? "Таърихи тамаркуз иваз мешавад.\n"
+      : "Таърихи тамаркуз нигоҳ дошта мешавад.\n";
+
+    if(updates.wolfSettings) {
+      message += "Танзимоти намуд иваз мешавад.\n";
+    }
+
+    if(!confirm(
+      message+"\nМаълумоти бахшҳои зикршуда "+
+      "иваз мешавад. Идома медиҳед?"
+    )) {
+      $("backupStatus").textContent =
+        "Барқарорсозӣ бекор карда шуд.";
+      return;
+    }
+
+    const previous = {};
+    const keys = Object.keys(updates);
+
+    keys.forEach(key=>{
+      previous[key] = localStorage.getItem(key);
+    });
+
+    try {
+      keys.forEach(key=>{
+        localStorage.setItem(
+          key,JSON.stringify(updates[key])
+        );
+      });
+
+    } catch(error) {
+      let rollbackFailed = false;
+
+      keys.forEach(key=>{
+        try {
+          if(previous[key]===null) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key,previous[key]);
+          }
+        } catch(rollbackError) {
+          blocked.add(key);
+          rollbackFailed = true;
+        }
+      });
+
+      throw new Error(
+        rollbackFailed
+          ? "Хатогии нигоҳдорӣ. Барқарорсозии ҳолати пешина кафолат надорад."
+          : "Маълумот захира нашуд."
+      );
+    }
+
+    keys.forEach(key=>blocked.delete(key));
+
+    tasks = updates.wolfTasks;
+
+    if(updates.wolfGoals!==undefined) {
+      goals = updates.wolfGoals;
+      expandedGoals.clear();
+    }
+
+    if(updates.wolfHabits!==undefined) {
+      habits = updates.wolfHabits;
+      habitCalendarMonths.clear();
+    }
+
+    if(updates.wolfSettings) {
+      settings = updates.wolfSettings;
+      applySettings();
+
+      $("settingsStatus").textContent =
+        "✓ Танзимот барқарор шуд.";
+    }
+
+    if(updates.wolfPomodoro) {
+      stopTimerInterval();
+      pomodoro = updates.wolfPomodoro;
+
+      renderTimerDurations();
+      renderPomodoroStats();
+      renderTimer();
+
+      timerStatus("✓ Таърихи тамаркуз барқарор шуд.");
+    }
+
+    expandedTasks.clear();
+
+    $("searchInput").value = "";
+    $("categoryFilter").value = "all";
+    $("priorityFilter").value = "all";
+    $("repeatFilter").value = "all";
+    $("habitFilter").value = "all";
+    $("goalSearch").value = "";
+    $("goalFilter").value = "all";
+    $("goalTypeFilter").value = "all";
+
+    setFilter("all");
+
+    refreshTasks();
+    renderGoals();
+    renderHabits();
+
+    $("backupStatus").textContent =
+      "✓ Барқарорсозӣ бомуваффақият анҷом ёфт.";
+
+    checkReminders();
+
+  } catch(error) {
+    $("backupStatus").textContent =
+      "Барқарорсозӣ иҷро нашуд: "+error.message;
+
+  } finally {
+    input.value = "";
+  }
+}
+
+/* ======================================
+   ОҒОЗИ БАРНОМА
+====================================== */
+
+applySettings();
+
+$("settingsStatus").textContent =
+  blocked.has("wolfSettings")
+    ? "Танзимоти пешина хонда нашуд."
+    : "Танзимот дар дастгоҳ нигоҳ дошта мешавад.";
+
+$("habitStart").value = getToday();
+$("habitStart").max = getToday();
+$("goalDeadline").min = getToday();
+
+/* Нигоҳ доштани шиносаҳои маълумоти пешина */
+
+if(!blocked.has("wolfTasks")) {
+  save("wolfTasks",tasks);
+}
+
+if(!blocked.has("wolfHabits")) {
+  save("wolfHabits",habits);
+}
+
+if(!blocked.has("wolfGoals")) {
+  save("wolfGoals",goals);
+}
+
+/* Намоиши ҳамаи бахшҳо */
+
+refreshTasks();
+renderGoals();
+renderHabits();
+updateRepeatPreview();
+
+renderTimerDurations();
+renderPomodoroStats();
+renderTimer();
+
+if(pomodoro.running) {
+  timerStatus("Таймери пешина барқарор шуд.");
+
+  timerInterval = setInterval(tickTimer,250);
+  tickTimer();
+
+} else if(timerHasProgress()) {
+  timerStatus("Таймер дар ҳолати таваққуф қарор дорад.");
+}
+
+if("Notification" in window) {
+  const labels = {
+    granted:"Фаъол",
+    denied:"Рад карда шудааст",
+    default:"Иҷозат дода нашудааст"
+  };
+
+  $("noticeStatus").textContent =
+    "Ҳолати огоҳиномаҳо: "+
+    labels[Notification.permission];
+
+} else {
+  $("noticeStatus").textContent =
+    "Огоҳиномаҳо дар ин браузер дастрас нестанд.";
+}
+
+if(blocked.size) {
+  $("backupStatus").textContent =
+    "Баъзе маълумоти пешина хонда нашуд: "+
+    Array.from(blocked).join(", ")+
+    ". Нусхаи эҳтиётиро барқарор кунед.";
+}
+
+if(blocked.has("wolfGoals")) {
+  $("goalStatus").textContent =
+    "Маълумоти пешинаи ҳадафҳо хонда нашуд.";
+}
+
+if(blocked.has("wolfHabits")) {
+  $("habitStatus").textContent =
+    "Маълумоти пешинаи одатҳо хонда нашуд.";
+}
+
+if(blocked.has("wolfPomodoro")) {
+  timerStatus("Маълумоти пешинаи таймер хонда нашуд.");
+}
+
+checkReminders();
+
+/* НАВСОЗИИ ХУДКОРИ РӮЗ */
+
+let lastToday = getToday();
+
+function checkNewDay() {
+  const today = getToday();
+
+  if(today!==lastToday) {
+    lastToday = today;
+
+    $("habitStart").max = today;
+    $("goalDeadline").min = today;
+
+    refreshTasks();
+    renderGoals();
+    renderHabits();
+    renderPomodoroStats();
+    updateRepeatPreview();
+  }
+}
+
+setInterval(()=>{
+  checkReminders();
+  checkNewDay();
+},15000);
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden) {
+    tickTimer();
+    checkNewDay();
+    checkReminders();
+    renderPomodoroStats();
+  }
+});
+
+window.addEventListener("focus",()=>{
+  tickTimer();
+  checkNewDay();
+});
+
+</script>
+
+<section id="wolfPwaPanel">
+
+  <h3>📱 WOLF Tasks — PWA</h3>
+
+  <p id="wolfNetwork" role="status">
+    Санҷиши пайвастшавӣ...
+  </p>
+
+  <p id="wolfPwaStatus" role="status">
+    Санҷиши имконияти насб...
+  </p>
+
+  <button id="wolfInstallButton" hidden>
+    📲 Насб кардани WOLF Tasks
+  </button>
+
+  <button id="wolfInstallHelp">
+    Тарзи насб
+  </button>
+
+  <p id="wolfInstallInstructions" hidden>
+    Дар Android менюи браузери Chrome-ро
+    кушоед ва «Install app» ё
+    «Add to Home screen»-ро интихоб кунед.
+    Дар iPhone аз менюи Share-и Safari
+    имконияти Add to Home Screen-ро ҷӯед.
+  </p>
+
+</section>
+<script>
+
+(function() {
+
+  "use strict";
+
+  let installPrompt = null;
+
+  const installButton =
+    document.getElementById("wolfInstallButton");
+
+  const helpButton =
+    document.getElementById("wolfInstallHelp");
+
+  const instructions =
+    document.getElementById(
+      "wolfInstallInstructions"
+    );
+
+  const network =
+    document.getElementById("wolfNetwork");
+
+  const status =
+    document.getElementById("wolfPwaStatus");
+
+  const standalone =
+    window.matchMedia(
+      "(display-mode: standalone)"
+    ).matches ||
+    window.navigator.standalone === true;
+
+  function updateNetwork() {
+
+    const online = navigator.onLine;
+
+    network.dataset.online = String(online);
+
+    network.textContent = online
+      ? "🟢 Пайвастшавӣ ба шабака фаъол аст"
+      : "🟠 Реҷаи офлайн";
+
+  }
+
+  window.addEventListener(
+    "online",
+    updateNetwork
+  );
+
+  window.addEventListener(
+    "offline",
+    updateNetwork
+  );
+
+  updateNetwork();
+
+  helpButton.addEventListener(
+    "click",
+    function() {
+      instructions.hidden =
+        !instructions.hidden;
+    }
+  );
+
+  window.addEventListener(
+    "beforeinstallprompt",
+    function(event) {
+
+      event.preventDefault();
+
+      installPrompt = event;
+
+      installButton.hidden = false;
+
+      status.textContent =
+        "✓ Барнома барои насб омода аст.";
+
+    }
+  );
+
+  installButton.addEventListener(
+    "click",
+    async function() {
+
+      if (!installPrompt) {
+        instructions.hidden = false;
+        return;
+      }
+
+      try {
+
+        await installPrompt.prompt();
+
+        const choice =
+          await installPrompt.userChoice;
+
+        if (choice.outcome === "accepted") {
+
+          status.textContent =
+            "Дархости насб қабул шуд.";
+
+        } else {
+
+          status.textContent =
+            "Насб бекор карда шуд.";
+
+        }
+
+      } catch (error) {
+
+        status.textContent =
+          "Аз менюи браузер насб кунед.";
+
+      } finally {
+
+        installPrompt = null;
+
+        installButton.hidden = true;
+
+      }
+
+    }
+  );
+
+  window.addEventListener(
+    "appinstalled",
+    function() {
+
+      installPrompt = null;
+
+      installButton.hidden = true;
+
+      status.textContent =
+        "✓ WOLF Tasks насб шуд!";
+
+    }
+  );
+
+  async function registerWorker() {
+
+    if (standalone) {
+
+      status.textContent =
+        "✓ Барнома дар реҷаи мустақил кушода шудааст.";
+
+    }
+
+    if (
+      !window.isSecureContext ||
+      !("serviceWorker" in navigator)
+    ) {
+
+      status.textContent =
+        "Барои PWA муҳити HTTPS лозим аст.";
+
+      return;
+
+    }
+
+    try {
+
+      const registration =
+        await navigator.serviceWorker.register(
+          "./sw.js",
+          { scope: "./" }
+        );
+
+      function checkOffline() {
+
+        if (
+          registration.active &&
+          navigator.serviceWorker.controller
+        ) {
+
+          network.textContent =
+            navigator.onLine
+              ? "🟢 Онлайн | Реҷаи офлайн омода"
+              : "🟠 Офлайн | Барнома дастрас аст";
+
+          if (!standalone && !installPrompt) {
+
+            status.textContent =
+              "✓ PWA фаъол аст. Насбро аз менюи браузер санҷед.";
+
+          }
+
+        }
+
+      }
+
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        checkOffline
+      );
+
+      checkOffline();
+
+      if (registration.waiting) {
+
+        status.textContent =
+          "Навсозӣ омода аст. Барномаро пурра пӯшида, боз кушоед.";
+
+      }
+
+      registration.addEventListener(
+        "updatefound",
+        function() {
+
+          const worker =
+            registration.installing;
+
+          if (!worker) return;
+
+          worker.addEventListener(
+            "statechange",
+            function() {
+
+              if (
+                worker.state === "installed" &&
+                navigator.serviceWorker.controller
+              ) {
+
+                status.textContent =
+                  "Навсозӣ омода аст. Барномаро пӯшида, боз кушоед.";
+
+              }
+
+            }
+          );
+
+        }
+      );
+
+    } catch (error) {
+
+      status.textContent =
+        "PWA ҳоло фаъол нашуд. HTTPS ва файлҳои лоиҳаро санҷед.";
+
+      console.error(error);
+
+    }
+
+  }
+
+  registerWorker();
+
+})();
+
+</script>
+</body>
+</html>
